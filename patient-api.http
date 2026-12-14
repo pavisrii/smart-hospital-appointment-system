@@ -1,0 +1,18 @@
+
+### Register patient
+POST http://localhost:8080/api/patients
+Content-Type: application/json
+
+{
+  "fullname": "Arun Kumar",
+  "email": "arun@gmail.com",
+  "phone": "9876543210",
+  "age": 25,
+  "gender": "Male"
+}
+
+### Get all patients
+GET http://localhost:8080/api/patients
+
+### Get patient by ID
+GET http://localhost:8080/api/patients/1
