@@ -50,10 +50,10 @@ public class appointmentservice {
             throw new RuntimeException("doctor is not available");
         }
 
-        if (newappointment.getAppointmentDate().isBefore(LocalDate.now())) {
-            throw new RuntimeException(
-                    "appointment date cannot be in the past");
-        }
+        validateAppointmentDateTime(
+                newappointment.getAppointmentDate(),
+                newappointment.getAppointmentTime()
+        );
 
         boolean alreadybooked =
                 appointmentrepository.existsByDoctorAndAppointmentDateAndAppointmentTimeAndStatus(
@@ -107,11 +107,7 @@ public class appointmentservice {
                     "only booked appointments can be rescheduled");
         }
 
-        if (newDate.isBefore(LocalDate.now())) {
-            throw new RuntimeException(
-                    "appointment date cannot be in the past");
-        }
-
+        validateAppointmentDateTime(newDate, newTime);
         boolean alreadybooked =
                 appointmentrepository
                         .existsByDoctorAndAppointmentDateAndAppointmentTimeAndStatusAndIdNot(
@@ -153,5 +149,42 @@ public class appointmentservice {
                         new RuntimeException("doctor not found"));
 
         return appointmentrepository.findByDoctor(d);
+    }
+
+    private void validateAppointmentDateTime(
+            LocalDate date,
+            LocalTime time) {
+
+        if (date == null || time == null) {
+            throw new RuntimeException(
+                    "appointment date and time are required");
+        }
+
+        if (date.isBefore(LocalDate.now())) {
+            throw new RuntimeException(
+                    "appointment date cannot be in the past");
+        }
+
+        if (date.equals(LocalDate.now())
+                && time.isBefore(LocalTime.now())) {
+            throw new RuntimeException(
+                    "appointment time cannot be in the past");
+        }
+
+        List<LocalTime> validSlots = List.of(
+                LocalTime.of(9, 0),
+                LocalTime.of(10, 0),
+                LocalTime.of(11, 0),
+                LocalTime.of(12, 0),
+                LocalTime.of(14, 0),
+                LocalTime.of(15, 0),
+                LocalTime.of(16, 0),
+                LocalTime.of(17, 0)
+        );
+
+        if (!validSlots.contains(time)) {
+            throw new RuntimeException(
+                    "invalid appointment time slot");
+        }
     }
 }
