@@ -3,7 +3,8 @@ package com.hospital.appointment_system.controller;
 
 import com.hospital.appointment_system.entity.appointment;
 import com.hospital.appointment_system.service.appointmentservice;
-
+import com.hospital.appointment_system.service.appointmentslotservice;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
@@ -17,11 +18,15 @@ import java.time.LocalTime;
 public class appointmentcontroller {
 
     private final appointmentservice appointmentservice;
+    private final appointmentslotservice appointmentslotservice;
 
-    public appointmentcontroller(appointmentservice appointmentservice) {
+    public appointmentcontroller(
+            appointmentservice appointmentservice,
+            appointmentslotservice appointmentslotservice) {
+
         this.appointmentservice = appointmentservice;
+        this.appointmentslotservice = appointmentslotservice;
     }
-
     // Book appointment
     @PostMapping
     public ResponseEntity<appointment> bookappointment(
@@ -79,4 +84,17 @@ public class appointmentcontroller {
 
         return appointmentservice.getdoctorappointmenthistory(doctorid);
     }
+
+    // Get available appointment slots
+    @GetMapping("/available")
+    public ResponseEntity<List<LocalTime>> getavailableslots(
+            @RequestParam Long doctorid,
+            @RequestParam LocalDate date) {
+
+        return ResponseEntity.ok(
+                appointmentslotservice.getavailableslots(
+                        doctorid, date)
+        );
+    }
+
 }

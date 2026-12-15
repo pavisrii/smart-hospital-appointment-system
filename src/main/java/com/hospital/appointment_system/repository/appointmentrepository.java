@@ -30,10 +30,16 @@ public interface appointmentrepository
             String status,
             Long id
     );
-
+    // Get booked appointments by doctor and date
+    List<appointment> findByDoctorAndAppointmentDateAndStatus(
+            doctor doctor,
+            LocalDate appointmentDate,
+            String status
+    );
     // Get appointment history by patient
     List<appointment> findByPatient(patient patient);
 
     // Get appointment schedule by doctor
     List<appointment> findByDoctor(doctor doctor);
+
 }
