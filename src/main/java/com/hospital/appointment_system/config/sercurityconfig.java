@@ -3,6 +3,7 @@ package com.hospital.appointment_system.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -33,7 +34,26 @@ public class sercurityconfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
+
+                        // Registration and login
                         .requestMatchers("/api/auth/**").permitAll()
+
+                        // Admin access
+                        .requestMatchers("/api/admin/**")
+                        .hasRole("ADMIN")
+
+                        // Patient access
+                        .requestMatchers("/api/patients/**")
+                        .hasAnyRole("PATIENT", "ADMIN")
+
+                        // Doctor access
+                        .requestMatchers("/api/doctors/**")
+                        .hasAnyRole("DOCTOR", "ADMIN")
+
+                        // Appointment access
+                        .requestMatchers("/api/appointments/**")
+                        .hasAnyRole("PATIENT", "DOCTOR", "ADMIN")
+
                         .anyRequest().authenticated()
                 )
 
