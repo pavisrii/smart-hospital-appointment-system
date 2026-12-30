@@ -6,14 +6,21 @@ public class loginresponse {
     private String token;
     private String email;
     private String role;
+    private Long patientId;
 
     public loginresponse() {
     }
 
-    public loginresponse(String token, String email, String role) {
+    public loginresponse(
+            String token,
+            String email,
+            String role,
+            Long patientId) {
+
         this.token = token;
         this.email = email;
         this.role = role;
+        this.patientId = patientId;
     }
 
     public String getToken() {
@@ -38,5 +45,13 @@ public class loginresponse {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public Long getPatientId() {
+        return patientId;
+    }
+
+    public void setPatientId(Long patientId) {
+        this.patientId = patientId;
     }
 }

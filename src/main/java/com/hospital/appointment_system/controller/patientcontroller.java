@@ -7,6 +7,7 @@ import com.hospital.appointment_system.service.patientservice;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 
 import java.util.List;
 
@@ -20,7 +21,20 @@ public class patientcontroller {
         this.patientservice = patientservice;
     }
 
-    // register patient
+    // Get the currently logged-in patient's profile
+    @GetMapping("/me")
+    public ResponseEntity<patient> getmyprofile(
+            Authentication authentication) {
+
+        String email = authentication.getName();
+
+        patient loggedInPatient =
+                patientservice.getpatientbyemail(email);
+
+        return ResponseEntity.ok(loggedInPatient);
+    }
+
+    // Register patient
     @PostMapping
     public ResponseEntity<patient> registerpatient(
             @RequestBody patient p) {
@@ -31,19 +45,19 @@ public class patientcontroller {
                 saved, HttpStatus.CREATED);
     }
 
-    // get all patients
+    // Get all patients
     @GetMapping
     public List<patient> getallpatients() {
         return patientservice.getallpatients();
     }
 
-    // get patient by id
+    // Get patient by ID
     @GetMapping("/{id}")
     public patient getpatientbyid(@PathVariable Long id) {
         return patientservice.getpatientbyid(id);
     }
 
-    // update patient
+    // Update patient
     @PutMapping("/{id}")
     public patient updatepatient(
             @PathVariable Long id,
@@ -52,13 +66,13 @@ public class patientcontroller {
         return patientservice.updatepatient(id, p);
     }
 
-    // delete patient
+    // Delete patient
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deletepatient(
             @PathVariable Long id) {
 
         patientservice.deletepatient(id);
 
-        return ResponseEntity.ok("patient deleted successfully");
+        return ResponseEntity.ok("Patient deleted successfully");
     }
 }

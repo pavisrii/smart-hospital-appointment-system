@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments | CarePlus Hospitals</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .appointments-page {
+            min-height: 100vh;
+            background: #faf8f5;
+            padding: 50px 8%;
+        }
+
+        .appointments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .appointments-header h1 {
+            color: #4b2e24;
+            margin-bottom: 8px;
+        }
+
+        .appointments-header p {
+            color: #777;
+        }
+
+        .appointment-card {
+            background: white;
+            border: 1px solid #eadfd7;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(60, 35, 25, 0.05);
+        }
+
+        .appointment-card h3 {
+            color: #4b2e24;
+            margin-bottom: 15px;
+        }
+
+        .appointment-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .detail strong {
+            color: #4b2e24;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            background: #eee8df;
+            color: #68432f;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .message {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            color: #666;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #4b2e24;
+            color: white;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .appointments-page {
+                padding: 30px 5%;
+            }
+
+            .appointment-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="main-header">
+
+    <a href="index.html" class="logo">
+        <span class="logo-icon">✚</span>
+        <span>CarePlus<span class="logo-light">.</span></span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="dashboard.html">Book Appointment</a>
+        <a href="patientdashboard.html">My Appointments</a>
+    </nav>
+
+</header>
+
+<main class="appointments-page">
+
+    <div class="appointments-header">
+        <div>
+            <h1>My Appointments</h1>
+            <p>View and manage your hospital appointments.</p>
+        </div>
+
+        <a href="index.html" class="back-btn">Back to Home</a>
+    </div>
+
+    <div id="patient-info" class="message">
+        Checking your login...
+    </div>
+
+    <div id="appointments-container"></div>
+
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", loadAppointmentHistory);
+
+    async function loadAppointmentHistory() {
+
+        const token = localStorage.getItem("hospitalToken");
+        const patientId = localStorage.getItem("hospitalPatientId");
+
+        const patientInfo = document.getElementById("patient-info");
+        const container = document.getElementById("appointments-container");
+
+        if (!token) {
+            patientInfo.innerHTML = `
+            <h3>Please log in to continue</h3>
+            <p>You must log in to view your appointment history.</p>
+            <br>
+            <a href="index.html" class="back-btn">Go to Login</a>
+        `;
+            return;
+        }
+
+        if (!patientId) {
+            patientInfo.innerHTML = `
+            <h3>Patient ID not found</h3>
+            <p>Please log out and log in again using your registered account.</p>
+        `;
+            return;
+        }
+
+        patientInfo.innerHTML = "Loading your appointment history...";
+
+        try {
+
+            const response = await fetch(
+                `/api/appointments/patient/${encodeURIComponent(patientId)}`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Content-Type": "application/json"
+                    }
+                }
+            );
+
+            if (response.status === 401 || response.status === 403) {
+                patientInfo.innerHTML =
+                    "Your login session is invalid or expired. Please log in again.";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to retrieve appointments. HTTP " + response.status);
+            }
+
+            const appointments = await response.json();
+
+            patientInfo.innerHTML =
+                `<strong>Patient ID:</strong> ${patientId}`;
+
+            if (!Array.isArray(appointments) || appointments.length === 0) {
+                container.innerHTML = `
+                <div class="message">
+                    <h3>No appointments found</h3>
+                    <p>You have not booked any appointments yet.</p>
+                    <br>
+                    <a href="dashboard.html" class="back-btn">
+                        Book an Appointment
+                    </a>
+                </div>
+            `;
+                return;
+            }
+
+            container.innerHTML = appointments.map(appointment => {
+
+                const doctorName =
+                    appointment.doctor?.fullname || "Not available";
+
+                const specialization =
+                    appointment.doctor?.specialization || "Not available";
+
+                return `
+                <div class="appointment-card">
+
+                    <h3>Appointment #${appointment.id}</h3>
+
+                    <div class="appointment-details">
+
+                        <div class="detail">
+                            <strong>Doctor:</strong><br>
+                            Dr. ${doctorName}
+                        </div>
+
+                        <div class="detail">
+                            <strong>Specialization:</strong><br>
+                            ${specialization}
+                        </div>
+
+                        <div class="detail">
+                            <strong>Date:</strong><br>
+                            ${appointment.appointmentDate || "Not available"}
+                        </div>
+
+                        <div class="detail">
+                            <strong>Time:</strong><br>
+                            ${appointment.appointmentTime || "Not available"}
+                        </div>
+
+                        <div class="detail">
+                            <strong>Reason:</strong><br>
+                            ${appointment.reason || "Not provided"}
+                        </div>
+
+                        <div class="detail">
+                            <strong>Status:</strong><br>
+                            <span class="status">
+                                ${appointment.status || "UNKNOWN"}
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+
+            }).join("");
+
+        } catch (error) {
+
+            patientInfo.innerHTML =
+                "Unable to load appointment history. Please try again.";
+
+            console.error("Appointment history error:", error);
+        }
+    }
+</script>
+
+</body>
+</html>

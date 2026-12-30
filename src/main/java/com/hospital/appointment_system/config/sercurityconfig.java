@@ -35,16 +35,22 @@ public class sercurityconfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Public frontend
+                        // Public frontend pages and static resources
                         .requestMatchers(
                                 "/",
                                 "/index.html",
+                                "/profile.html",
                                 "/dashboard.html",
+                                "/doctors.html",
+                                "/patientdashboard.html",
+                                "/login.html",
                                 "/style.css",
-                                "/script.js"
+                                "/script.js",
+                                "/images/**",
+                                "/favicon.ico"
                         ).permitAll()
 
-                        // Public login and registration
+                        // Login and registration
                         .requestMatchers("/api/auth/**").permitAll()
 
                         // Public doctor browsing
@@ -54,7 +60,7 @@ public class sercurityconfig {
                                 "/api/doctors/**"
                         ).permitAll()
 
-                        // Public appointment booking
+                        // Appointment booking
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/appointments"
@@ -66,13 +72,13 @@ public class sercurityconfig {
                                 "/api/admin/**"
                         ).hasRole("ADMIN")
 
-                        // Patient management
+                        // Patient APIs - require patient or admin JWT
                         .requestMatchers(
                                 "/api/patients",
                                 "/api/patients/**"
                         ).hasAnyRole("PATIENT", "ADMIN")
 
-                        // Other doctor operations
+                        // Doctor management
                         .requestMatchers(
                                 "/api/doctors",
                                 "/api/doctors/**"
@@ -84,6 +90,7 @@ public class sercurityconfig {
                                 "/api/appointments/**"
                         ).hasAnyRole("PATIENT", "DOCTOR", "ADMIN")
 
+                        // All remaining requests require authentication
                         .anyRequest().authenticated()
                 )
 

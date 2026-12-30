@@ -1,9 +1,8 @@
 
-
 package com.hospital.appointment_system.entity;
 
 import jakarta.persistence.*;
-        import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "doctors")
@@ -18,6 +17,9 @@ public class doctor {
 
     @NotBlank
     private String specialization;
+
+    @Column(length = 255)
+    private String qualification;
 
     @Email
     @Column(unique = true)
@@ -34,12 +36,23 @@ public class doctor {
 
     private boolean available;
 
+    @Column(length = 500)
+    private String photoUrl;
+
+    // Default constructor
     public doctor() {
     }
 
-    public doctor(String fullname, String specialization,
-                  String email, String phone, int experience,
-                  double consultationFee, boolean available) {
+    // Parameterized constructor
+    public doctor(
+            String fullname,
+            String specialization,
+            String email,
+            String phone,
+            int experience,
+            double consultationFee,
+            boolean available) {
+
         this.fullname = fullname;
         this.specialization = specialization;
         this.email = email;
@@ -49,8 +62,14 @@ public class doctor {
         this.available = available;
     }
 
+    // Getters and setters
+
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getFullname() {
@@ -67,6 +86,14 @@ public class doctor {
 
     public void setSpecialization(String specialization) {
         this.specialization = specialization;
+    }
+
+    public String getQualification() {
+        return qualification;
+    }
+
+    public void setQualification(String qualification) {
+        this.qualification = qualification;
     }
 
     public String getEmail() {
@@ -107,5 +134,13 @@ public class doctor {
 
     public void setAvailable(boolean available) {
         this.available = available;
+    }
+
+    public String getPhotoUrl() {
+        return photoUrl;
+    }
+
+    public void setPhotoUrl(String photoUrl) {
+        this.photoUrl = photoUrl;
     }
 }

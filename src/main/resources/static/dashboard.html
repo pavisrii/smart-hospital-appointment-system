@@ -5,7 +5,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>CarePlus | Book Appointment</title>
 
     <style>
@@ -113,6 +112,11 @@
             border-color: #6B422D;
         }
 
+        #booking-form input[readonly] {
+            background: #F0EAE2;
+            cursor: not-allowed;
+        }
+
         #booking-form textarea {
             min-height: 110px;
             resize: vertical;
@@ -155,20 +159,15 @@
 
 <header>
     <div class="logo">✚ CarePlus<span>.</span></div>
-
-    <a href="index.html" class="back-link">← Back to Home</a>
+    <a href="doctors.html" class="back-link">← Choose a Doctor</a>
 </header>
 
 <main class="booking-container">
 
     <div class="heading">
         <p>CAREPLUS HOSPITALS</p>
-
         <h1>Book an Appointment</h1>
-
-        <span>
-            Enter your details below to schedule your consultation.
-        </span>
+        <span>Enter your details below to schedule your consultation.</span>
     </div>
 
     <form id="booking-form">
@@ -189,11 +188,12 @@
                 required
         >
 
-        <label for="doctorId">Doctor ID</label>
+        <label for="doctorId">Selected Doctor ID</label>
         <input
                 type="number"
                 id="doctorId"
-                placeholder="Enter Doctor ID"
+                placeholder="Select a doctor from the Doctors page"
+                readonly
                 required
         >
 
@@ -230,6 +230,23 @@
 </main>
 
 <script src="script.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const params = new URLSearchParams(window.location.search);
+        const selectedDoctorId = params.get("doctorId");
+
+        const doctorInput = document.getElementById("doctorId");
+
+        if (selectedDoctorId) {
+            doctorInput.value = selectedDoctorId;
+        } else {
+            doctorInput.placeholder = "Please select a doctor first";
+        }
+
+    });
+</script>
 
 </body>
 </html>

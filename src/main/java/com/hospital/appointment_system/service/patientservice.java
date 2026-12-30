@@ -1,3 +1,4 @@
+
 package com.hospital.appointment_system.service;
 
 import com.hospital.appointment_system.entity.patient;
@@ -30,7 +31,14 @@ public class patientservice {
     public patient getpatientbyid(Long id) {
         return patientrepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("patient not found"));
+                        new RuntimeException("Patient not found"));
+    }
+
+    // Get logged-in patient by email
+    public patient getpatientbyemail(String email) {
+        return patientrepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new RuntimeException("Patient profile not found"));
     }
 
     // Update patient
