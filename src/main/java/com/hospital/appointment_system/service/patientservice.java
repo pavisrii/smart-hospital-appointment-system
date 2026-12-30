@@ -1,10 +1,8 @@
-
 package com.hospital.appointment_system.service;
 
 import com.hospital.appointment_system.entity.patient;
 import com.hospital.appointment_system.repository.patientrepository;
 
-import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,29 +16,27 @@ public class patientservice {
         this.patientrepository = patientrepository;
     }
 
-    // register patient
+    // Register patient
     public patient registerpatient(patient p) {
         return patientrepository.save(p);
     }
 
-    // get all patients
+    // Get all patients
     public List<patient> getallpatients() {
         return patientrepository.findAll();
     }
 
-    // get patient by id
+    // Get patient by ID
     public patient getpatientbyid(Long id) {
         return patientrepository.findById(id)
                 .orElseThrow(() ->
                         new RuntimeException("patient not found"));
     }
 
-    // update patient
-    public patient updatepatient(Long id, @NonNull patient updatedpatient) {
+    // Update patient
+    public patient updatepatient(Long id, patient updatedpatient) {
 
-        patient existingpatient = patientrepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("patient not found"));
+        patient existingpatient = getpatientbyid(id);
 
         existingpatient.setFullname(updatedpatient.getFullname());
         existingpatient.setEmail(updatedpatient.getEmail());
@@ -51,8 +47,11 @@ public class patientservice {
         return patientrepository.save(existingpatient);
     }
 
-    // delete patient
+    // Delete patient
     public void deletepatient(Long id) {
-        patientrepository.deleteById(id);
+
+        patient existingpatient = getpatientbyid(id);
+
+        patientrepository.delete(existingpatient);
     }
 }

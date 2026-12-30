@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarePlus | Book Appointment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F4EBDD;
+            color: #3B2419;
+            min-height: 100vh;
+            padding: 35px 20px;
+        }
+
+        header {
+            max-width: 850px;
+            margin: 0 auto 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #3B2419;
+        }
+
+        .logo span {
+            color: #987052;
+        }
+
+        .back-link {
+            color: #6B422D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .booking-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 8px 35px rgba(59, 36, 25, 0.10);
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading p {
+            color: #987052;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            font-family: Georgia, serif;
+            margin-bottom: 12px;
+            color: #3B2419;
+        }
+
+        .heading span {
+            color: #81746A;
+            font-size: 14px;
+        }
+
+        #booking-form {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        #booking-form label {
+            display: block;
+            margin: 18px 0 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #3B2419;
+        }
+
+        #booking-form input,
+        #booking-form textarea {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D9C9B9;
+            border-radius: 6px;
+            background: #FBF8F2;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            color: #3B2419;
+        }
+
+        #booking-form input:focus,
+        #booking-form textarea:focus {
+            outline: none;
+            border-color: #6B422D;
+        }
+
+        #booking-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        #booking-form button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 28px;
+            background: #3B2419;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #booking-form button:hover {
+            background: #6B422D;
+        }
+
+        #booking-message {
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .booking-container {
+                padding: 25px 20px;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✚ CarePlus<span>.</span></div>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+</header>
+
+<main class="booking-container">
+
+    <div class="heading">
+        <p>CAREPLUS HOSPITALS</p>
+
+        <h1>Book an Appointment</h1>
+
+        <span>
+            Enter your details below to schedule your consultation.
+        </span>
+    </div>
+
+    <form id="booking-form">
+
+        <label for="patientId">Patient ID</label>
+        <input
+                type="number"
+                id="patientId"
+                placeholder="Enter your Patient ID"
+                required
+        >
+
+        <label for="patientEmail">Email Address</label>
+        <input
+                type="email"
+                id="patientEmail"
+                placeholder="Enter your registered email"
+                required
+        >
+
+        <label for="doctorId">Doctor ID</label>
+        <input
+                type="number"
+                id="doctorId"
+                placeholder="Enter Doctor ID"
+                required
+        >
+
+        <label for="appointmentDate">Appointment Date</label>
+        <input
+                type="date"
+                id="appointmentDate"
+                required
+        >
+
+        <label for="appointmentTime">Appointment Time</label>
+        <input
+                type="time"
+                id="appointmentTime"
+                required
+                step="3600"
+        >
+
+        <label for="reason">Reason for Appointment</label>
+        <textarea
+                id="reason"
+                placeholder="Describe your reason for consultation"
+                required
+        ></textarea>
+
+        <button type="submit">
+            Confirm Appointment →
+        </button>
+
+    </form>
+
+    <p id="booking-message"></p>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

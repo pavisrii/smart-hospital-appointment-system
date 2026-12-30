@@ -27,6 +27,7 @@ public class jwtfilter extends OncePerRequestFilter {
     public jwtfilter(
             jwtservice jwtservice,
             userdetailsservice userdetailsservice) {
+
         this.jwtservice = jwtservice;
         this.userdetailsservice = userdetailsservice;
     }
@@ -40,21 +41,27 @@ public class jwtfilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
+        System.out.println("JWT FILTER: " + request.getRequestURI());
+
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            System.out.println("JWT FILTER: No Bearer token");
             filterChain.doFilter(request, response);
             return;
         }
 
         String token = authHeader.substring(7);
 
-        if (jwtservice.validateToken(token)) {
+        try {
+            if (jwtservice.validateToken(token)) {
 
-            String email = jwtservice.extractEmail(token);
-
-            if (SecurityContextHolder.getContext().getAuthentication() == null) {
+                String email = jwtservice.extractEmail(token);
 
                 UserDetails userDetails =
                         userdetailsservice.loadUserByUsername(email);
+
+                System.out.println("JWT USER: " + email);
+                System.out.println("JWT AUTHORITIES: " +
+                        userDetails.getAuthorities());
 
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
@@ -70,7 +77,14 @@ public class jwtfilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
+
+            } else {
+                System.out.println("JWT FILTER: Invalid token");
             }
+
+        } catch (Exception e) {
+            System.out.println("JWT FILTER ERROR: " + e.getMessage());
+            SecurityContextHolder.clearContext();
         }
 
         filterChain.doFilter(request, response);

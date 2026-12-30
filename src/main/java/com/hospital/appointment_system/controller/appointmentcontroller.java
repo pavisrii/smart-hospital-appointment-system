@@ -4,7 +4,7 @@ package com.hospital.appointment_system.controller;
 import com.hospital.appointment_system.entity.appointment;
 import com.hospital.appointment_system.service.appointmentservice;
 import com.hospital.appointment_system.service.appointmentslotservice;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
@@ -27,15 +27,17 @@ public class appointmentcontroller {
         this.appointmentservice = appointmentservice;
         this.appointmentslotservice = appointmentslotservice;
     }
+
     // Book appointment
     @PostMapping
     public ResponseEntity<appointment> bookappointment(
             @RequestParam Long patientid,
+            @RequestParam String email,
             @RequestParam Long doctorid,
             @RequestBody appointment a) {
 
         appointment saved = appointmentservice.bookappointment(
-                patientid, doctorid, a);
+                patientid,email, doctorid, a);
 
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
     }
@@ -69,7 +71,7 @@ public class appointmentcontroller {
                 id, newDate, newTime);
     }
 
-    // Get appointment history by patient ID
+    // Get appointment history by Patient ID
     @GetMapping("/patient/{patientid}")
     public List<appointment> getpatientappointmenthistory(
             @PathVariable Long patientid) {
@@ -77,7 +79,7 @@ public class appointmentcontroller {
         return appointmentservice.getpatientappointmenthistory(patientid);
     }
 
-    // Get appointment schedule by doctor ID
+    // Get appointment schedule by Doctor ID
     @GetMapping("/doctor/{doctorid}")
     public List<appointment> getdoctorappointmenthistory(
             @PathVariable Long doctorid) {
@@ -96,5 +98,4 @@ public class appointmentcontroller {
                         doctorid, date)
         );
     }
-
 }

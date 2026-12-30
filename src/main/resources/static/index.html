@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarePlus Hospitals | Your Health, Our Priority</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+<!-- NAVIGATION -->
+
+<header class="main-header">
+
+    <a href="index.html" class="logo">
+        <span class="logo-icon">✚</span>
+        <span>CarePlus<span class="logo-light">.</span></span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#departments">Departments</a>
+        <a href="#doctors">Our Doctors</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="login-btn" onclick="showLogin()">
+            Login
+        </button>
+
+        <button class="register-btn" onclick="showRegister()">
+            Register
+        </button>
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<main>
+
+    <section class="hero-section" id="home">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">WELCOME TO CAREPLUS HOSPITALS</p>
+
+            <h1>
+                Compassionate Care.<br>
+                <span>Better Living.</span>
+            </h1>
+
+            <p class="hero-description">
+                Your health deserves the best attention.
+                Experience quality healthcare with experienced
+                doctors and patient-focused services.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="booking.html" class="primary-btn">
+                    Book Appointment →
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Discover More
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <span>✦</span>
+                Quality healthcare, with care at its heart.
+            </div>
+
+        </div>
+
+        <div class="hero-image-area">
+
+            <div class="hero-image-placeholder">
+                <span>✚</span>
+                <p>CAREPLUS HOSPITALS</p>
+                <small>Your wellness is our priority</small>
+            </div>
+
+            <div class="hero-floating-card">
+                <strong>Care that matters.</strong>
+                <span>Every patient. Every moment.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section" id="about">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">ABOUT CAREPLUS</p>
+
+            <h2>
+                Healthcare with a <span>human touch.</span>
+            </h2>
+
+            <p>
+                At CarePlus, we believe healthcare is more than
+                treatment. It is about understanding, supporting
+                and caring for every patient.
+            </p>
+
+        </div>
+
+        <div class="about-features">
+
+            <div class="about-card">
+                <span class="feature-icon">✚</span>
+                <h3>Quality Healthcare</h3>
+                <p>Patient-focused medical services and attentive care.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="feature-icon">♡</span>
+                <h3>Compassionate Care</h3>
+                <p>Every patient receives care with dignity and respect.</p>
+            </div>
+
+            <div class="about-card">
+                <span class="feature-icon">✦</span>
+                <h3>Expert Doctors</h3>
+                <p>Connect with experienced medical professionals.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DEPARTMENTS SECTION -->
+
+    <section class="departments-section" id="departments">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">OUR SPECIALIZATIONS</p>
+
+            <h2>Healthcare for every need.</h2>
+
+            <p>
+                Explore our medical departments and find the
+                right specialist for your healthcare needs.
+            </p>
+
+        </div>
+
+        <div class="department-grid">
+
+            <div class="department-card">
+                <span>♡</span>
+                <h3>Cardiology</h3>
+                <p>Heart and cardiovascular care.</p>
+            </div>
+
+            <div class="department-card">
+                <span>✚</span>
+                <h3>General Medicine</h3>
+                <p>Complete medical consultations.</p>
+            </div>
+
+            <div class="department-card">
+                <span>✧</span>
+                <h3>Dermatology</h3>
+                <p>Skin and hair healthcare.</p>
+            </div>
+
+            <div class="department-card">
+                <span>✿</span>
+                <h3>Gynecology</h3>
+                <p>Women's healthcare services.</p>
+            </div>
+
+            <div class="department-card">
+                <span>✦</span>
+                <h3>Ophthalmology</h3>
+                <p>Eye care and vision health.</p>
+            </div>
+
+            <div class="department-card">
+                <span>✚</span>
+                <h3>Orthopedics</h3>
+                <p>Bone, joint and mobility care.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DOCTORS SECTION -->
+
+    <section class="doctors-section" id="doctors">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">OUR MEDICAL TEAM</p>
+
+            <h2>Meet our doctors.</h2>
+
+            <p>
+                Find the right doctor for your appointment.
+            </p>
+
+        </div>
+
+        <div class="doctor-preview" id="doctor-list">
+            Loading doctors...
+        </div>
+
+        <div class="center-button">
+
+            <a href="dashboard.html" class="secondary-btn">
+                Explore Doctors →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta-section">
+
+        <p class="eyebrow">YOUR HEALTH COMES FIRST</p>
+
+        <h2>Take the first step towards better health.</h2>
+
+        <p>
+            Schedule your consultation with CarePlus today.
+        </p>
+
+        <a href="booking.html" class="light-btn">
+            Book Your Appointment →
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="main-footer">
+
+    <div class="footer-brand">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">✚</span>
+            <span>CarePlus.</span>
+        </a>
+
+        <p>
+            Caring for you. Supporting your health.
+            Making every visit matter.
+        </p>
+
+    </div>
+
+    <div class="footer-links">
+
+        <h3>Quick Links</h3>
+
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#departments">Departments</a>
+        <a href="#doctors">Doctors</a>
+        <a href="booking.html">Book Appointment</a>
+
+    </div>
+
+    <div class="footer-links">
+
+        <h3>Patient Services</h3>
+
+        <a href="booking.html">Book Appointment</a>
+        <a href="dashboard.html">Patient Dashboard</a>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CarePlus Hospitals. All rights reserved.
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (typeof loadDoctors === "function") {
+            loadDoctors();
+        }
+    });
+</script>
+
+</body>
+</html>

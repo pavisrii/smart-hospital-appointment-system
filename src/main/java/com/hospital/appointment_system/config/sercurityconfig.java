@@ -35,24 +35,54 @@ public class sercurityconfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Registration and login
+                        // Public frontend
+                        .requestMatchers(
+                                "/",
+                                "/index.html",
+                                "/dashboard.html",
+                                "/style.css",
+                                "/script.js"
+                        ).permitAll()
+
+                        // Public login and registration
                         .requestMatchers("/api/auth/**").permitAll()
 
+                        // Public doctor browsing
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/doctors",
+                                "/api/doctors/**"
+                        ).permitAll()
+
+                        // Public appointment booking
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/appointments"
+                        ).permitAll()
+
                         // Admin access
-                        .requestMatchers("/api/admin/**")
-                        .hasRole("ADMIN")
+                        .requestMatchers(
+                                "/api/admin",
+                                "/api/admin/**"
+                        ).hasRole("ADMIN")
 
-                        // Patient access
-                        .requestMatchers("/api/patients/**")
-                        .hasAnyRole("PATIENT", "ADMIN")
+                        // Patient management
+                        .requestMatchers(
+                                "/api/patients",
+                                "/api/patients/**"
+                        ).hasAnyRole("PATIENT", "ADMIN")
 
-                        // Doctor access
-                        .requestMatchers("/api/doctors/**")
-                        .hasAnyRole("DOCTOR", "ADMIN")
+                        // Other doctor operations
+                        .requestMatchers(
+                                "/api/doctors",
+                                "/api/doctors/**"
+                        ).hasAnyRole("DOCTOR", "ADMIN")
 
-                        // Appointment access
-                        .requestMatchers("/api/appointments/**")
-                        .hasAnyRole("PATIENT", "DOCTOR", "ADMIN")
+                        // Other appointment operations
+                        .requestMatchers(
+                                "/api/appointments",
+                                "/api/appointments/**"
+                        ).hasAnyRole("PATIENT", "DOCTOR", "ADMIN")
 
                         .anyRequest().authenticated()
                 )
