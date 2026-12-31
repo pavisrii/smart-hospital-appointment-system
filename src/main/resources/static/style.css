@@ -10,6 +10,7 @@
     --white: #FFFFFF;
     --text: #44352C;
     --muted: #81746A;
+    --border: #E8DED2;
 }
 
 * {
@@ -40,7 +41,7 @@ button {
     border: none;
 }
 
-/* NAVIGATION */
+/* HEADER */
 
 .main-header {
     min-height: 82px;
@@ -50,7 +51,10 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 25px;
-    border-bottom: 1px solid #eee5db;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .logo {
@@ -71,7 +75,6 @@ button {
     border-radius: 9px;
     display: grid;
     place-items: center;
-    font-family: Arial, sans-serif;
 }
 
 .logo-light {
@@ -81,14 +84,14 @@ button {
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 25px;
 }
 
 .main-nav a {
     font-size: 14px;
     font-weight: 600;
     color: var(--text);
-    transition: color 0.3s;
+    transition: 0.3s;
 }
 
 .main-nav a:hover {
@@ -99,6 +102,12 @@ button {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+#guest-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
 }
 
 .login-btn,
@@ -119,7 +128,19 @@ button {
     color: white;
 }
 
-/* HERO SECTION */
+#profile-menu a {
+    display: block;
+    padding: 11px 13px;
+    color: var(--chocolate);
+    text-decoration: none;
+}
+
+#profile-menu a:hover {
+    background: var(--ivory);
+    border-radius: 5px;
+}
+
+/* HERO */
 
 .hero-section {
     min-height: 590px;
@@ -151,8 +172,7 @@ button {
     margin-bottom: 23px;
 }
 
-.hero-content h1 span,
-.section-heading h2 span {
+.hero-content h1 span {
     color: var(--medium-brown);
 }
 
@@ -201,17 +221,6 @@ button {
     color: white;
 }
 
-.hero-note {
-    margin-top: 30px;
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.hero-note span {
-    color: var(--brown);
-    margin-right: 8px;
-}
-
 .hero-image-area {
     position: relative;
     min-height: 390px;
@@ -247,27 +256,6 @@ button {
     color: #E9D8C5;
 }
 
-.hero-floating-card {
-    position: absolute;
-    bottom: 25px;
-    left: -35px;
-    background: white;
-    padding: 18px 23px;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px #3B24191A;
-    display: flex;
-    flex-direction: column;
-}
-
-.hero-floating-card strong {
-    color: var(--chocolate);
-}
-
-.hero-floating-card span {
-    color: var(--muted);
-    font-size: 12px;
-}
-
 /* SECTION HEADINGS */
 
 .section-heading {
@@ -284,6 +272,10 @@ button {
     margin-bottom: 15px;
 }
 
+.section-heading h2 span {
+    color: var(--medium-brown);
+}
+
 .section-heading > p:last-child {
     color: var(--muted);
     font-size: 15px;
@@ -292,7 +284,7 @@ button {
 /* ABOUT */
 
 .about-section {
-    padding: 90px 8%;
+    padding: 85px 8%;
     background: white;
 }
 
@@ -303,15 +295,15 @@ button {
 }
 
 .about-card {
-    padding: 35px 28px;
+    padding: 30px 28px;
     background: var(--cream);
-    border: 1px solid #EDE3D8;
+    border: 1px solid var(--border);
     border-radius: 8px;
     transition: 0.3s;
 }
 
 .about-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     box-shadow: 0 12px 25px #3B241910;
 }
 
@@ -321,7 +313,7 @@ button {
 }
 
 .about-card h3 {
-    margin: 17px 0 9px;
+    margin: 15px 0 8px;
     color: var(--chocolate);
 }
 
@@ -333,7 +325,7 @@ button {
 /* DEPARTMENTS */
 
 .departments-section {
-    padding: 90px 8%;
+    padding: 85px 8%;
     background: var(--ivory);
 }
 
@@ -345,9 +337,9 @@ button {
 
 .department-card {
     background: white;
-    padding: 28px;
+    padding: 27px;
     border-radius: 8px;
-    border: 1px solid #E8DED2;
+    border: 1px solid var(--border);
     transition: 0.3s;
 }
 
@@ -374,7 +366,7 @@ button {
 /* DOCTORS */
 
 .doctors-section {
-    padding: 90px 8%;
+    padding: 85px 8%;
     background: white;
 }
 
@@ -387,7 +379,7 @@ button {
 
 .feature-card {
     background: var(--cream);
-    border: 1px solid #E9DED2;
+    border: 1px solid var(--border);
     padding: 25px;
     border-radius: 8px;
 }
@@ -406,6 +398,111 @@ button {
 .center-button {
     text-align: center;
     margin-top: 35px;
+}
+
+/* BOOKING PAGE */
+
+#booking {
+    max-width: 760px;
+    margin: 60px auto;
+    padding: 45px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(59, 36, 25, 0.07);
+}
+
+#booking h2 {
+    color: var(--chocolate);
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#booking > p {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+#booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+#booking-form label {
+    display: block;
+    color: var(--chocolate);
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+#booking-form input,
+#booking-form textarea,
+#booking-form select {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #D9C9B9;
+    border-radius: 6px;
+    background: var(--cream);
+    color: var(--chocolate);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+#booking-form input:focus,
+#booking-form textarea:focus,
+#booking-form select:focus {
+    border-color: var(--brown);
+    box-shadow: 0 0 0 3px rgba(107, 66, 45, 0.1);
+}
+
+#booking-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#booking-form button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    background: var(--chocolate);
+    color: white;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#booking-form button:hover {
+    background: var(--brown);
+}
+
+#booking-message {
+    margin-top: 15px;
+}
+
+/* FAQ */
+
+#faq {
+    background: white;
+}
+
+#faq .about-card {
+    background: var(--cream);
+}
+
+/* CONTACT */
+
+#contact {
+    background: var(--ivory);
+}
+
+#contact .about-card {
+    background: white;
 }
 
 /* CALL TO ACTION */
@@ -494,7 +591,7 @@ button {
     font-size: 12px;
 }
 
-/* RESPONSIVE DESIGN */
+/* RESPONSIVE */
 
 @media (max-width: 950px) {
 
@@ -555,7 +652,7 @@ button {
     }
 
     .hero-section {
-        padding: 65px 6%;
+        padding: 60px 6%;
     }
 
     .hero-image-area {
@@ -566,14 +663,10 @@ button {
         min-height: 280px;
     }
 
-    .hero-floating-card {
-        left: -5px;
-    }
-
     .about-section,
     .departments-section,
     .doctors-section {
-        padding: 65px 6%;
+        padding: 60px 6%;
     }
 
     .about-features,
@@ -583,104 +676,68 @@ button {
         grid-template-columns: 1fr;
     }
 
+    #booking {
+        margin: 30px 15px;
+        padding: 25px 18px;
+    }
+
     .main-footer {
         grid-template-columns: 1fr;
         padding: 45px 7% 20px;
         gap: 30px;
     }
-
-    /* =================================
-       APPOINTMENT BOOKING FORM
-    ================================= */
-
-    #booking {
-        max-width: 760px;
-        margin: 60px auto;
-        padding: 45px;
-        background: #FFFFFF;
-        border: 1px solid #E8DED2;
-        border-radius: 12px;
-        box-shadow: 0 8px 30px rgba(59, 36, 25, 0.07);
-    }
-
-    #booking h2 {
-        color: #3B2419;
-        font-family: 'Playfair Display', serif;
-        font-size: 32px;
-        margin-bottom: 10px;
-    }
-
-    #booking > p {
-        color: #81746A;
-        margin-bottom: 28px;
-    }
-
-    #booking-form {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        width: 100%;
-    }
-
-    #booking-form label {
-        display: block;
-        color: #3B2419;
-        font-weight: 600;
-        font-size: 14px;
-        margin-top: 12px;
-    }
-
-    #booking-form input,
-    #booking-form textarea,
-    #booking-form select {
-        display: block;
-        width: 100%;
-        padding: 14px 15px;
-        border: 1px solid #D9C9B9;
-        border-radius: 6px;
-        background: #FBF8F2;
-        color: #3B2419;
-        font-family: 'DM Sans', sans-serif;
-        font-size: 15px;
-        outline: none;
-    }
-
-    #booking-form input:focus,
-    #booking-form textarea:focus,
-    #booking-form select:focus {
-        border-color: #6B422D;
-        box-shadow: 0 0 0 3px rgba(107, 66, 45, 0.1);
-    }
-
-    #booking-form textarea {
-        min-height: 110px;
-        resize: vertical;
-    }
-
-    #booking-form button {
-        width: 100%;
-        margin-top: 22px;
-        padding: 15px;
-        background: #3B2419;
-        color: #FFFFFF;
-        border-radius: 6px;
-        font-size: 15px;
-        font-weight: 700;
-    }
-
-    #booking-form button:hover {
-        background: #6B422D;
-    }
-
-    #booking-message {
-        margin-top: 15px;
-    }
-
-    @media (max-width: 600px) {
-        #booking {
-            margin: 30px 15px;
-            padding: 25px 18px;
-        }
-    }
-
 }
+
+/* FAQ SECTION */
+
+.faq-list {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 19px 22px;
+    margin-bottom: 13px;
+}
+
+.faq-item summary {
+    color: var(--chocolate);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    color: var(--brown);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 14px;
+    padding-right: 20px;
+}
+
+@media (max-width: 600px) {
+    .faq-item {
+        padding: 16px;
+    }
+}
+
