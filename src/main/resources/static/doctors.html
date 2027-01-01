@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Find a Doctor | CarePlus</title>
+    <title>Find a Doctor | CarePlus Hospitals</title>
 
     <style>
         * {
@@ -160,6 +160,12 @@
             background: #684634;
         }
 
+        .book-btn.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+
         .message {
             color: #78675e;
             padding: 15px 0;
@@ -199,7 +205,6 @@
 <section class="search-section">
 
     <label for="department">Select Department</label>
-
     <select id="department">
         <option value="">All Departments</option>
         <option value="Cardiology">Cardiology</option>
@@ -218,6 +223,16 @@
         <option value="Pulmonology">Pulmonology</option>
         <option value="Nephrology">Nephrology</option>
         <option value="Dentistry">Dentistry</option>
+        <option value="Endocrinology">Endocrinology</option>
+        <option value="Rheumatology">Rheumatology</option>
+        <option value="Emergency & Trauma Care">Emergency &amp; Trauma Care</option>
+        <option value="Physiotherapy & Rehabilitation">Physiotherapy &amp; Rehabilitation</option>
+        <option value="Radiology & Imaging">Radiology &amp; Imaging</option>
+        <option value="Dietetics & Nutrition">Dietetics &amp; Nutrition</option>
+        <option value="General Surgery">General Surgery</option>
+        <option value="Neurosurgery">Neurosurgery</option>
+        <option value="Plastic & Reconstructive Surgery">Plastic &amp; Reconstructive Surgery</option>
+        <option value="Anaesthesiology">Anaesthesiology</option>
     </select>
 
 </section>
@@ -256,7 +271,28 @@
 
             allDoctors = await response.json();
 
-            displayDoctors(allDoctors);
+            // Read speciality from the URL
+            const params = new URLSearchParams(window.location.search);
+            const selectedDepartment = params.get("department");
+
+            const departmentSelect =
+                document.getElementById("department");
+
+            if (selectedDepartment) {
+
+                const matchingOption = Array.from(
+                    departmentSelect.options
+                ).find(option =>
+                    option.value.toLowerCase() ===
+                    selectedDepartment.trim().toLowerCase()
+                );
+
+                if (matchingOption) {
+                    departmentSelect.value = matchingOption.value;
+                }
+            }
+
+            displayDoctors(getFilteredDoctors());
 
         } catch (error) {
 
@@ -268,6 +304,24 @@
 
             console.error(error);
         }
+    }
+
+    function getFilteredDoctors() {
+
+        const selectedDepartment =
+            document.getElementById("department").value.trim();
+
+        if (!selectedDepartment) {
+            return allDoctors;
+        }
+
+        return allDoctors.filter(doctor =>
+
+            doctor.specialization &&
+            doctor.specialization.trim().toLowerCase() ===
+            selectedDepartment.toLowerCase()
+
+        );
     }
 
     function displayDoctors(doctors) {
@@ -301,13 +355,24 @@
                 ? doctor.qualification
                 : "Qualification not added";
 
+            const bookLink = doctor.available
+                ? `<a class="book-btn"
+                     href="dashboard.html?doctorId=${encodeURIComponent(doctor.id)}">
+                     Book Appointment
+                   </a>`
+                : `<a class="book-btn disabled"
+                     href="javascript:void(0)"
+                     aria-disabled="true">
+                     Currently Unavailable
+                   </a>`;
+
             card.innerHTML = `
                 <div class="doctor-icon">✚</div>
 
-                <h3>${doctor.fullname}</h3>
+                <h3>${doctor.fullname || "Doctor"}</h3>
 
                 <p><strong>Specialization:</strong>
-                    ${doctor.specialization}
+                    ${doctor.specialization || "Not specified"}
                 </p>
 
                 <p class="qualification">
@@ -316,20 +381,17 @@
 
                 <p>
                     <strong>Experience:</strong>
-                    ${doctor.experience} years
+                    ${doctor.experience ?? "Not specified"} years
                 </p>
 
                 <p>
                     <strong>Consultation Fee:</strong>
-                    ₹${doctor.consultationFee}
+                    ₹${doctor.consultationFee ?? "Not specified"}
                 </p>
 
                 ${availability}
 
-                <a class="book-btn"
-                   href="dashboard.html?doctorId=${encodeURIComponent(doctor.id)}">
-                   Book Appointment
-                </a>
+                ${bookLink}
             `;
 
             doctorList.appendChild(card);
@@ -340,17 +402,7 @@
     document.getElementById("department")
         .addEventListener("change", function () {
 
-            const selectedDepartment = this.value;
-
-            const filteredDoctors = selectedDepartment
-                ? allDoctors.filter(doctor =>
-                    doctor.specialization &&
-                    doctor.specialization.toLowerCase() ===
-                    selectedDepartment.toLowerCase()
-                )
-                : allDoctors;
-
-            displayDoctors(filteredDoctors);
+            displayDoctors(getFilteredDoctors());
 
         });
 

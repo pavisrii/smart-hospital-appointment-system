@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Appointments | CarePlus Hospitals</title>
+    <title>My Dashboard | CarePlus Hospitals</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -21,10 +21,11 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
-            margin-bottom: 35px;
+            margin-bottom: 25px;
         }
 
-        .appointments-header h1 {
+        .appointments-header h1,
+        .appointments-header h2 {
             color: #4b2e24;
             margin-bottom: 8px;
         }
@@ -33,7 +34,8 @@
             color: #777;
         }
 
-        .appointment-card {
+        .appointment-card,
+        .report-card {
             background: white;
             border: 1px solid #eadfd7;
             border-radius: 12px;
@@ -42,12 +44,14 @@
             box-shadow: 0 4px 15px rgba(60, 35, 25, 0.05);
         }
 
-        .appointment-card h3 {
+        .appointment-card h3,
+        .report-card h3 {
             color: #4b2e24;
             margin-bottom: 15px;
         }
 
-        .appointment-details {
+        .appointment-details,
+        .report-details {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 15px;
@@ -64,12 +68,27 @@
 
         .status {
             display: inline-block;
-            padding: 6px 13px;
+            padding: 7px 13px;
             border-radius: 20px;
             background: #eee8df;
             color: #68432f;
             font-size: 13px;
             font-weight: bold;
+        }
+
+        .status.ready {
+            background: #e2f4e8;
+            color: #237342;
+        }
+
+        .status.processing {
+            background: #fff1d6;
+            color: #936313;
+        }
+
+        .status.collected {
+            background: #e5eaf8;
+            color: #40558a;
         }
 
         .message {
@@ -78,7 +97,7 @@
             padding: 25px;
             color: #666;
             text-align: center;
-            margin-top: 20px;
+            margin: 20px 0;
         }
 
         .back-btn {
@@ -92,12 +111,19 @@
             cursor: pointer;
         }
 
+        .section-divider {
+            border: none;
+            border-top: 1px solid #eadfd7;
+            margin: 45px 0;
+        }
+
         @media (max-width: 600px) {
             .appointments-page {
                 padding: 30px 5%;
             }
 
-            .appointment-details {
+            .appointment-details,
+            .report-details {
                 grid-template-columns: 1fr;
             }
         }
@@ -139,10 +165,33 @@
 
     <div id="appointments-container"></div>
 
+    <hr class="section-divider">
+
+    <!-- MY MEDICAL REPORTS -->
+
+    <section class="medical-reports-section" id="medical-reports">
+
+        <div class="appointments-header">
+            <div>
+                <h2>My Medical Reports</h2>
+                <p>View your medical reports and collection status.</p>
+            </div>
+        </div>
+
+        <div id="medical-reports-container">
+            <div class="message">Loading medical reports...</div>
+        </div>
+
+    </section>
+
 </main>
 
 <script>
-    document.addEventListener("DOMContentLoaded", loadAppointmentHistory);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadAppointmentHistory();
+        loadMedicalReports();
+    });
 
     async function loadAppointmentHistory() {
 
@@ -275,6 +324,154 @@
             console.error("Appointment history error:", error);
         }
     }
+
+
+    async function loadMedicalReports() {
+
+        const token = localStorage.getItem("hospitalToken");
+        const patientId = localStorage.getItem("hospitalPatientId");
+
+        const container =
+            document.getElementById("medical-reports-container");
+
+        if (!token || !patientId) {
+            container.innerHTML = `
+            <div class="message">
+                Please log in as a patient to view your medical reports.
+            </div>
+        `;
+            return;
+        }
+
+        container.innerHTML =
+            `<div class="message">Loading your medical reports...</div>`;
+
+        try {
+
+            const response = await fetch(
+                `/api/medical-reports/patient/${encodeURIComponent(patientId)}`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + token,
+                        "Content-Type": "application/json"
+                    }
+                }
+            );
+
+            if (response.status === 401 || response.status === 403) {
+                container.innerHTML = `
+                <div class="message">
+                    Your session is invalid or expired. Please log in again.
+                </div>
+            `;
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to retrieve medical reports. HTTP " + response.status
+                );
+            }
+
+            const reports = await response.json();
+
+            if (!Array.isArray(reports) || reports.length === 0) {
+                container.innerHTML = `
+                <div class="message">
+                    <h3>No medical reports available</h3>
+                    <p>Your medical reports will appear here once they are added by the hospital.</p>
+                </div>
+            `;
+                return;
+            }
+
+            container.innerHTML = reports.map(report => {
+
+                let statusClass = "";
+
+                if (report.status === "READY_FOR_COLLECTION") {
+                    statusClass = "ready";
+                } else if (report.status === "PROCESSING") {
+                    statusClass = "processing";
+                } else if (report.status === "COLLECTED") {
+                    statusClass = "collected";
+                }
+
+                let displayStatus = report.status || "UNKNOWN";
+
+                if (displayStatus === "READY_FOR_COLLECTION") {
+                    displayStatus = "Ready for Collection";
+                } else if (displayStatus === "PROCESSING") {
+                    displayStatus = "Processing";
+                } else if (displayStatus === "COLLECTED") {
+                    displayStatus = "Collected";
+                }
+
+                return `
+                <div class="report-card">
+
+                    <h3>${report.reportName || "Medical Report"}</h3>
+
+                    <div class="report-details">
+
+                        <div class="detail">
+                            <strong>Report Type:</strong><br>
+                            ${report.reportType || "Not available"}
+                        </div>
+
+                        <div class="detail">
+                            <strong>Report Date:</strong><br>
+                            ${report.reportDate || "Not available"}
+                        </div>
+
+                        <div class="detail">
+                            <strong>Collection Status:</strong><br>
+                            <span class="status ${statusClass}">
+                                ${displayStatus}
+                            </span>
+                        </div>
+
+                        <div class="detail">
+                            <strong>Report ID:</strong><br>
+                            #${report.id}
+                        </div>
+
+                    </div>
+
+                    ${
+                    report.status === "READY_FOR_COLLECTION"
+                        ? `<p style="color:#237342; margin-top:18px; font-weight:bold;">
+                            Your report is ready for collection from the hospital.
+                           </p>`
+                        : ""
+                }
+
+                    ${
+                    report.status === "COLLECTED"
+                        ? `<p style="color:#40558a; margin-top:18px;">
+                            This report has been marked as collected.
+                           </p>`
+                        : ""
+                }
+
+                </div>
+            `;
+
+            }).join("");
+
+        } catch (error) {
+
+            container.innerHTML = `
+            <div class="message">
+                Unable to load medical reports. Please try again.
+            </div>
+        `;
+
+            console.error("Medical reports error:", error);
+        }
+    }
+
 </script>
 
 </body>

@@ -205,12 +205,24 @@
         >
 
         <label for="appointmentTime">Appointment Time</label>
-        <input
-                type="time"
-                id="appointmentTime"
-                required
-                step="3600"
-        >
+
+        <select id="appointmentTime" required
+                style="width:100%;padding:14px;border:1px solid #D9C9B9;
+        border-radius:6px;background:#FBF8F2;font-size:15px;
+        color:#3B2419;">
+
+            <option value="">Select Appointment Time</option>
+            <option value="09:00">09:00 AM</option>
+            <option value="10:00">10:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="12:00">12:00 PM</option>
+            <option value="13:00">01:00 PM</option>
+            <option value="14:00">02:00 PM</option>
+            <option value="15:00">03:00 PM</option>
+            <option value="16:00">04:00 PM</option>
+            <option value="17:00">05:00 PM</option>
+
+        </select>
 
         <label for="reason">Reason for Appointment</label>
         <textarea
@@ -226,8 +238,76 @@
     </form>
 
     <p id="booking-message"></p>
+    </form>
+
+    <!-- DEMO PAYMENT SECTION -->
+    <section id="payment-section" style="display:none; margin-top:30px;">
+
+        <h2 style="color:#3B2419;">Complete Your Payment</h2>
+
+        <p style="margin:12px 0;color:#81746A;">
+            Consultation Fee:
+            <strong id="consultation-fee">₹0</strong>
+        </p>
+
+        <label for="payment-method">Select Payment Method</label>
+
+        <select id="payment-method"
+                style="width:100%;padding:14px;border:1px solid #D9C9B9;
+            border-radius:6px;background:#FBF8F2;font-size:15px;">
+
+            <option value="">Choose payment method</option>
+            <option value="CASH">Cash at Hospital</option>
+            <option value="CARD">Credit / Debit Card (Demo)</option>
+            <option value="UPI">UPI QR Code (Demo)</option>
+
+        </select>
+
+        <div id="upi-payment" style="display:none;text-align:center;margin-top:25px;">
+
+            <h3>Scan Demo QR Code</h3>
+
+            <p style="color:#81746A;margin:10px;">
+                This is a simulated payment. No money will be transferred.
+            </p>
+
+            <div id="demo-qr"
+                 style="display:inline-block;padding:15px;background:white;
+             border:1px solid #D9C9B9;border-radius:10px;">
+            </div>
+
+        </div>
+
+        <div id="card-payment" style="display:none;margin-top:20px;">
+            <p>Demo card payment selected. No card details are required.</p>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:25px;">
+
+            <button type="button" id="payment-success"
+                    style="flex:1;padding:15px;background:#287A45;
+            color:white;border:0;border-radius:6px;
+            font-size:15px;font-weight:bold;cursor:pointer;">
+                Simulate Paid
+            </button>
+
+            <button type="button" id="payment-failed"
+                    style="flex:1;padding:15px;background:#B83B3B;
+            color:white;border:0;border-radius:6px;
+            font-size:15px;font-weight:bold;cursor:pointer;">
+                Simulate Failed
+            </button>
+
+        </div>
+
+        <p id="payment-message" style="margin-top:15px;"></p>
+
+    </section>
 
 </main>
+
+<!-- QR code generator for demo payments -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script src="script.js"></script>
 

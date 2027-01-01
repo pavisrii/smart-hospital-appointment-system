@@ -741,3 +741,286 @@ button {
     }
 }
 
+
+/* ================================
+   FREQUENTLY ASKED QUESTIONS
+================================ */
+
+.faq-section {
+    padding: 90px 8%;
+    background: #FBF8F2;
+}
+
+.faq-section .section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.faq-section .section-heading h2 {
+    color: #3B2419;
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.faq-section .section-heading p {
+    color: #81746A;
+}
+
+/* Two-column FAQ layout */
+
+.faq-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.faq-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Individual FAQ cards */
+
+.faq-item {
+    background: #FFFFFF;
+    border: 1px solid #E8DED2;
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+    transition: border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.faq-item:hover {
+    border-color: #987052;
+    box-shadow: 0 5px 18px rgba(59, 36, 25, 0.07);
+}
+
+.faq-item[open] {
+    border-color: #987052;
+}
+
+/* Question */
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    padding: 20px 48px 20px 20px;
+    color: #3B2419;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F4EBDD;
+    color: #6B422D;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+    background: #3B2419;
+    color: #FFFFFF;
+}
+
+/* Answer */
+
+.faq-item p {
+    padding: 0 20px 20px;
+    margin: 0;
+    color: #81746A;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .faq-section {
+        padding: 60px 5%;
+    }
+
+    .faq-section .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .faq-columns {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .faq-item summary {
+        font-size: 14px;
+        padding: 17px 45px 17px 16px;
+    }
+
+    .faq-item p {
+        padding: 0 16px 17px;
+    }
+}
+
+/* =================================
+   EXPLORE SPECIALITIES
+================================= */
+
+.departments-section {
+    padding: 90px 8%;
+    background: #FBF8F2;
+}
+
+.departments-section .section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.departments-section .section-heading h2 {
+    color: #3B2419;
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.departments-section .section-heading p {
+    color: #81746A;
+}
+
+/* Speciality cards */
+
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.department-card {
+    background: #FFFFFF;
+    border: 1px solid #E8DED2;
+    border-radius: 16px;
+    padding: 30px 24px;
+    text-align: left;
+    transition: transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.department-card:hover {
+    transform: translateY(-5px);
+    border-color: #987052;
+    box-shadow: 0 10px 25px rgba(59, 36, 25, 0.09);
+}
+
+.department-card .feature-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F4EBDD;
+    color: #6B422D;
+    border-radius: 12px;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.department-card h3 {
+    color: #3B2419;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.department-card > p {
+    color: #81746A;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.department-card .department-count {
+    display: inline-block;
+    background: #F4EBDD;
+    color: #6B422D;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 5px 0 18px;
+}
+
+.department-contact {
+    border-top: 1px solid #E8DED2;
+    padding-top: 15px;
+}
+
+.department-contact p {
+    font-size: 13px;
+    color: #81746A;
+    line-height: 1.7;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.department-contact a {
+    color: #6B422D;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.department-contact a:hover {
+    text-decoration: underline;
+}
+
+/* Explore all button */
+
+.departments-section .center-button {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .department-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .departments-section {
+        padding: 60px 5%;
+    }
+
+    .departments-section .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .department-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .department-card {
+        padding: 25px 20px;
+    }
+}

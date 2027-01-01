@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department Details | CarePlus Hospitals</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .department-details {
+      max-width: 900px;
+      margin: 65px auto;
+      padding: 40px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .department-details h1 {
+      color: var(--chocolate);
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .department-details p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .details-block {
+      padding: 22px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .details-block h3 {
+      color: var(--chocolate);
+      margin-bottom: 12px;
+    }
+
+    .details-block ul {
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .details-block li {
+      margin-bottom: 8px;
+    }
+
+    .contact-link {
+      color: var(--brown);
+      font-weight: 600;
+    }
+
+    @media(max-width:600px) {
+      .department-details {
+        margin: 30px 15px;
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <a href="index.html" class="logo">
+    <span class="logo-icon">✚</span>
+    CarePlus
+    <span class="logo-light">Hospitals</span>
+  </a>
+
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="specialities.html">Specialities</a>
+    <a href="doctors.html">Doctors</a>
+  </nav>
+</header>
+
+<main class="department-details">
+
+  <p class="eyebrow">CAREPLUS HOSPITALS</p>
+
+  <h1 id="department-name">Department Details</h1>
+
+  <p id="department-description"></p>
+
+  <section class="details-block">
+    <h3>Our Services</h3>
+    <ul id="department-services"></ul>
+  </section>
+
+  <section class="details-block">
+    <h3>Department Location</h3>
+    <p id="department-location"></p>
+  </section>
+
+  <section class="details-block">
+    <h3>Contact Information</h3>
+    <p id="department-phone"></p>
+    <p id="department-email"></p>
+  </section>
+
+  <a href="specialities.html" class="primary-btn">
+    ← Back to Specialities
+  </a>
+
+</main>
+
+<script>
+
+  const departments = {
+    cardiology: {
+      name: "Cardiology",
+      description: "Specialized care for heart and cardiovascular conditions.",
+      services: ["Heart disease evaluation", "ECG", "Cardiac investigations", "Blood pressure management"],
+      location: "Seventh Floor, Cardiology Wing",
+      phone: "044-4000 1001",
+      email: "cardiologycareplus@gmail.com"
+    },
+    generalmedicine: {
+      name: "General Medicine",
+      description: "Diagnosis and treatment of common illnesses and general health conditions.",
+      services: ["Fever and infection treatment", "Diabetes management", "Blood pressure monitoring", "General health check-ups"],
+      location: "First Floor, General Medicine Wing",
+      phone: "044-4000 1002",
+      email: "generalcareplus@gmail.com"
+    },
+    dermatology: {
+      name: "Dermatology",
+      description: "Medical care for skin, hair and nail conditions.",
+      services: ["Acne treatment", "Skin allergy care", "Hair and scalp treatment", "Skin disorder evaluation"],
+      location: "Second Floor, Dermatology Wing",
+      phone: "044-4000 1003",
+      email: "dermatologycareplus@gmail.com"
+    },
+    gynecology: {
+      name: "Gynecology",
+      description: "Comprehensive women's reproductive and healthcare services.",
+      services: ["Women's health consultations", "Menstrual disorder care", "PCOS management", "Pregnancy-related consultations"],
+      location: "Third Floor, Women's Health Wing",
+      phone: "044-4000 1004",
+      email: "gynecareplus@gmail.com"
+    },
+    ophthalmology: {
+      name: "Ophthalmology",
+      description: "Specialized care for eye health and vision.",
+      services: ["Eye examinations", "Vision testing", "Cataract evaluation", "Eye infection treatment"],
+      location: "Second Floor, Eye Care Wing",
+      phone: "044-4000 1005",
+      email: "eyecareplus@gmail.com"
+    },
+    orthopedics: {
+      name: "Orthopedics",
+      description: "Treatment of bone, joint, muscle and ligament conditions.",
+      services: ["Fracture management", "Joint treatment", "Sports injury care", "Back and knee pain evaluation"],
+      location: "Fourth Floor, Orthopedic Wing",
+      phone: "044-4000 1006",
+      email: "orthocareplus@gmail.com"
+    },
+    ent: {
+      name: "ENT",
+      description: "Diagnosis and treatment of ear, nose and throat conditions.",
+      services: ["Ear infection treatment", "Hearing evaluation", "Sinus treatment", "Throat and voice care"],
+      location: "Third Floor, ENT Wing",
+      phone: "044-4000 1007",
+      email: "entcareplus@gmail.com"
+    },
+    neurology: {
+      name: "Neurology",
+      description: "Specialized care for brain, spinal cord and nervous system conditions.",
+      services: ["Migraine treatment", "Seizure evaluation", "Nerve disorder care", "Neurological assessment"],
+      location: "Fifth Floor, Neurology Wing",
+      phone: "044-4000 1008",
+      email: "neurologycareplus@gmail.com"
+    },
+    neurosurgery: {
+      name: "Neurosurgery",
+      description: "Specialist surgical care for conditions affecting the brain, spine and nervous system.",
+      services: ["Brain and spine surgery consultation", "Neurotrauma evaluation", "Spinal surgery assessment", "Post-operative neurosurgical care"],
+      location: "Fifth Floor, Neurosciences Wing",
+      phone: "044-4000 1028",
+      email: "neurosurgerycareplus@gmail.com"
+    },
+    pediatrics: {
+      name: "Pediatrics",
+      description: "Healthcare for infants, children and adolescents.",
+      services: ["Child health check-ups", "Vaccinations", "Childhood illness treatment", "Growth monitoring"],
+      location: "First Floor, Children's Health Wing",
+      phone: "044-4000 1009",
+      email: "pediatriccareplus@gmail.com"
+    },
+    psychiatry: {
+      name: "Psychiatry",
+      description: "Medical care for mental and emotional health conditions.",
+      services: ["Mental health assessment", "Anxiety care", "Depression treatment", "Psychiatric consultations"],
+      location: "Sixth Floor, Psychiatry Wing",
+      phone: "044-4000 1010",
+      email: "psychiatrycareplus@gmail.com"
+    },
+    oncology: {
+      name: "Oncology",
+      description: "Specialized care for cancer diagnosis, treatment and follow-up.",
+      services: ["Cancer evaluation", "Treatment planning", "Chemotherapy consultations", "Follow-up care"],
+      location: "Seventh Floor, Oncology Wing",
+      phone: "044-4000 1011",
+      email: "oncologycareplus@gmail.com"
+    },
+    urology: {
+      name: "Urology",
+      description: "Care for urinary tract conditions and male reproductive health.",
+      services: ["Kidney stone evaluation", "Urinary infection care", "Prostate evaluation", "Bladder disorder treatment"],
+      location: "Fourth Floor, Urology Wing",
+      phone: "044-4000 1012",
+      email: "urologycareplus@gmail.com"
+    },
+    gastroenterology: {
+      name: "Gastroenterology",
+      description: "Diagnosis and treatment of digestive system conditions.",
+      services: ["Digestive disorder care", "Liver evaluation", "Ulcer treatment", "Endoscopy consultations"],
+      location: "Fifth Floor, Gastroenterology Wing",
+      phone: "044-4000 1013",
+      email: "gastrocareplus@gmail.com"
+    },
+    pulmonology: {
+      name: "Pulmonology",
+      description: "Specialized respiratory care for lung and breathing conditions.",
+      services: ["Asthma management", "Lung function testing", "Respiratory infection care", "Chronic cough evaluation"],
+      location: "Sixth Floor, Pulmonology Wing",
+      phone: "044-4000 1014",
+      email: "pulmonarycareplus@gmail.com"
+    },
+    nephrology: {
+      name: "Nephrology",
+      description: "Medical care for kidney-related conditions and renal health.",
+      services: ["Kidney function evaluation", "Chronic kidney disease care", "Dialysis consultations", "Blood pressure management"],
+      location: "Fifth Floor, Nephrology Wing",
+      phone: "044-4000 1015",
+      email: "nephrocareplus@gmail.com"
+    },
+    dentistry: {
+      name: "Dentistry",
+      description: "Complete oral healthcare and dental treatment.",
+      services: ["Dental check-ups", "Tooth decay treatment", "Gum care", "Dental cleaning"],
+      location: "First Floor, Dental Care Wing",
+      phone: "044-4000 1016",
+      email: "dentalcareplus@gmail.com"
+    },
+    endocrinology: {
+      name: "Endocrinology",
+      description: "Care for hormone-related conditions and endocrine disorders.",
+      services: ["Diabetes care", "Thyroid disorder treatment", "Hormonal evaluation", "Metabolic disorder management"],
+      location: "Second Floor, Endocrinology Wing",
+      phone: "044-4000 1017",
+      email: "endocrinologycareplus@gmail.com"
+    },
+    rheumatology: {
+      name: "Rheumatology",
+      description: "Care for joint, muscle and autoimmune disorders.",
+      services: ["Arthritis management", "Lupus evaluation", "Joint inflammation care", "Autoimmune disorder assessment"],
+      location: "Fourth Floor, Rheumatology Wing",
+      phone: "044-4000 1018",
+      email: "rheumatologycareplus@gmail.com"
+    },
+    emergency: {
+      name: "Emergency & Trauma Care",
+      description: "Immediate medical attention for emergencies and serious injuries.",
+      services: ["Emergency assessment", "Trauma care", "Accident injury management", "Urgent medical stabilization"],
+      location: "Ground Floor, Emergency Wing",
+      phone: "044-4000 1019",
+      email: "emergencycareplus@gmail.com"
+    },
+    physiotherapy: {
+      name: "Physiotherapy & Rehabilitation",
+      description: "Rehabilitation to improve movement, strength and physical function.",
+      services: ["Post-surgery rehabilitation", "Mobility training", "Pain management", "Muscle strengthening"],
+      location: "Third Floor, Rehabilitation Wing",
+      phone: "044-4000 1020",
+      email: "physiotherapycareplus@gmail.com"
+    },
+    radiology: {
+      name: "Radiology & Imaging",
+      description: "Medical imaging services that support diagnosis and treatment.",
+      services: ["X-ray", "Ultrasound", "CT scan", "MRI"],
+      location: "Ground Floor, Imaging Centre",
+      phone: "044-4000 1021",
+      email: "radiologycareplus@gmail.com"
+    },
+    nutrition: {
+      name: "Dietetics & Nutrition",
+      description: "Professional nutrition guidance for better health and medical care.",
+      services: ["Diet consultations", "Diabetes nutrition planning", "Weight management", "Therapeutic meal planning"],
+      location: "Second Floor, Nutrition Centre",
+      phone: "044-4000 1022",
+      email: "nutritioncareplus@gmail.com"
+    },
+    plastic: {
+      name: "Plastic & Reconstructive Surgery",
+      description: "Surgical care for reconstruction and restoration of body structures.",
+      services: ["Reconstructive consultations", "Scar management", "Burn reconstruction", "Post-injury reconstruction"],
+      location: "Sixth Floor, Surgical Wing",
+      phone: "044-4000 1023",
+      email: "plasticcareplus@gmail.com"
+    },
+    hematology: {
+      name: "Hematology",
+      description: "Specialized diagnosis and treatment of blood-related disorders.",
+      services: ["Anemia evaluation", "Blood disorder care", "Clotting disorder assessment", "Blood-related investigations"],
+      location: "Seventh Floor, Hematology Wing",
+      phone: "044-4000 1024",
+      email: "hematologycareplus@gmail.com"
+    },
+    surgery: {
+      name: "General Surgery",
+      description: "Surgical evaluation and treatment for a range of medical conditions.",
+      services: ["Pre-surgical consultations", "Abdominal surgery evaluation", "Minor surgical procedures", "Post-operative follow-up"],
+      location: "Fourth Floor, Surgical Wing",
+      phone: "044-4000 1025",
+      email: "surgerycareplus@gmail.com"
+    },
+    pathology: {
+      name: "Pathology & Laboratory Medicine",
+      description: "Laboratory testing and analysis to support accurate medical diagnosis.",
+      services: ["Blood tests", "Urine tests", "Biopsy analysis", "Laboratory investigations"],
+      location: "Ground Floor, Central Laboratory",
+      phone: "044-4000 1026",
+      email: "pathologycareplus@gmail.com"
+    },
+    anaesthesiology: {
+      name: "Anaesthesiology",
+      description: "Specialized care in anaesthesia, pain relief and patient monitoring before, during and after surgical procedures.",
+      services: ["Pre-anaesthesia assessment", "General and regional anaesthesia", "Post-operative pain management", "Patient monitoring during procedures"],
+      location: "Fourth Floor, Surgical Wing",
+      phone: "044-4000 1027",
+      email: "anaesthesia.careplus@gmail.com"
+    }
+  };
+
+
+  const params = new URLSearchParams(window.location.search);
+  const requestedDepartmentId = (params.get("department") || "")
+          .toLowerCase()
+          .trim()
+          .replace(/\\s+/g, "-");
+
+  // Accept alternate spellings/IDs used by department links.
+  const departmentAliases = {
+    "emergency-and-trauma": "emergency",
+    "emergency-trauma": "emergency",
+    "physiotheory": "physiotherapy",
+    "physiotherapy-rehabilitation": "physiotherapy",
+    "dieticians": "nutrition",
+    "dietitian": "nutrition",
+    "dieticians-nutrition": "nutrition",
+    "dietetics-nutrition": "nutrition",
+    "general-surgery": "surgery",
+    "neuro": "neurology",
+    "plastic-surgery": "plastic",
+    "plastic-reconstructive-surgery": "plastic",
+    "general-medicine": "generalmedicine",
+    "neurosurgeon": "neurosurgery",
+    "neuro-surgeon": "neurosurgery",
+    "neuro-surgery": "neurosurgery",
+    "dietician": "nutrition",
+    "dietitian": "nutrition",
+    "anaesthesia": "anaesthesiology",
+    "anesthesia": "anaesthesiology"
+  };
+
+  const departmentId = departmentAliases[requestedDepartmentId] || requestedDepartmentId;
+  const department = departments[departmentId];
+
+  if (department) {
+    document.getElementById("department-name").textContent = department.name;
+    document.getElementById("department-description").textContent = department.description;
+
+    const servicesList = document.getElementById("department-services");
+
+    department.services.forEach(service => {
+      const li = document.createElement("li");
+      li.textContent = service;
+      servicesList.appendChild(li);
+    });
+
+    document.getElementById("department-location").textContent = department.location;
+
+    document.getElementById("department-phone").innerHTML =
+            "Phone: <a class='contact-link' href='tel:" +
+            department.phone + "'>" + department.phone + "</a>";
+
+    document.getElementById("department-email").innerHTML =
+            "Email: <a class='contact-link' href='mailto:" +
+            department.email + "'>" + department.email + "</a>";
+
+  } else {
+    document.getElementById("department-name").textContent = "Department Not Found";
+    document.getElementById("department-description").textContent =
+            "Please return to the specialities page and select a department.";
+  }
+</script>
+
+</body>
+</html>

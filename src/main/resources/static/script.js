@@ -4,7 +4,6 @@
 // ==========================================
 
 async function showLogin() {
-
     const email = prompt("Enter your registered email:");
     if (!email || !email.trim()) return;
 
@@ -12,12 +11,9 @@ async function showLogin() {
     if (!password) return;
 
     try {
-
         const response = await fetch("/api/auth/login", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 email: email.trim(),
                 password: password
@@ -49,56 +45,41 @@ async function showLogin() {
 
         localStorage.setItem("hospitalToken", data.token);
         localStorage.setItem("hospitalRole", role);
-        localStorage.setItem(
-            "hospitalEmail",
-            data.email || email.trim()
-        );
+        localStorage.setItem("hospitalEmail", data.email || email.trim());
 
         if (role === "PATIENT") {
-
             if (data.patientId == null) {
                 throw new Error("Patient ID was not returned by the server.");
             }
 
-            localStorage.setItem(
-                "hospitalPatientId",
-                data.patientId
-            );
+            localStorage.setItem("hospitalPatientId", data.patientId);
 
             alert("Login successful! Welcome to CarePlus Hospital.");
 
-            // Refresh header to show the profile icon.
-            updateHeaderForLogin();
-
-            // Keep patient on homepage if login happened there.
-            if (window.location.pathname.endsWith("index.html") ||
-                window.location.pathname === "/") {
+            if (
+                window.location.pathname.endsWith("index.html") ||
+                window.location.pathname === "/"
+            ) {
                 window.location.reload();
             } else {
                 window.location.replace("/dashboard.html");
             }
 
         } else if (role === "ADMIN") {
-
             alert("Admin login successful!");
             window.location.replace("/admin.html");
 
         } else if (role === "DOCTOR") {
-
             alert("Doctor login successful!");
             window.location.replace("/doctor.html");
 
         } else {
-
             throw new Error("Unknown user role: " + role);
-
         }
 
     } catch (error) {
-
         console.error("Login error:", error);
         alert(error.message);
-
     }
 }
 
@@ -108,7 +89,6 @@ async function showLogin() {
 // ==========================================
 
 async function showRegister() {
-
     const fullname = prompt("Enter your full name:");
     if (!fullname || !fullname.trim()) return;
 
@@ -135,12 +115,9 @@ async function showRegister() {
     if (!gender || !gender.trim()) return;
 
     try {
-
         const response = await fetch("/api/auth/register", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 fullname: fullname.trim(),
                 email: email.trim(),
@@ -160,10 +137,8 @@ async function showRegister() {
         }
 
     } catch (error) {
-
         console.error("Registration error:", error);
         alert("Unable to connect to the server.");
-
     }
 }
 
@@ -173,36 +148,28 @@ async function showRegister() {
 // ==========================================
 
 function updateHeaderForLogin() {
-
     const guestActions = document.getElementById("guest-actions");
     const profileArea = document.getElementById("profile-area");
     const profileButton = document.getElementById("profile-button");
 
-    if (!guestActions || !profileArea || !profileButton) {
-        return;
-    }
+    if (!guestActions || !profileArea || !profileButton) return;
 
     const token = localStorage.getItem("hospitalToken");
     const role = localStorage.getItem("hospitalRole");
     const email = localStorage.getItem("hospitalEmail");
 
     if (token && role === "PATIENT") {
-
         guestActions.style.display = "none";
         profileArea.style.display = "block";
 
-        // Display first letter of patient's email.
-        const firstLetter = email && email.trim()
-            ? email.trim().charAt(0).toUpperCase()
-            : "S";
-
-        profileButton.textContent = firstLetter;
+        profileButton.textContent =
+            email && email.trim()
+                ? email.trim().charAt(0).toUpperCase()
+                : "S";
 
     } else {
-
         guestActions.style.display = "block";
         profileArea.style.display = "none";
-
     }
 }
 
@@ -212,7 +179,6 @@ function updateHeaderForLogin() {
 // ==========================================
 
 function toggleProfileMenu() {
-
     const menu = document.getElementById("profile-menu");
     const button = document.getElementById("profile-button");
 
@@ -224,10 +190,7 @@ function toggleProfileMenu() {
     button.setAttribute("aria-expanded", String(!isOpen));
 }
 
-
-// Close profile menu when clicking outside it.
 document.addEventListener("click", function(event) {
-
     const profileArea = document.getElementById("profile-area");
     const menu = document.getElementById("profile-menu");
     const button = document.getElementById("profile-button");
@@ -238,7 +201,6 @@ document.addEventListener("click", function(event) {
         menu.style.display = "none";
         button.setAttribute("aria-expanded", "false");
     }
-
 });
 
 
@@ -247,35 +209,29 @@ document.addEventListener("click", function(event) {
 // ==========================================
 
 function logout() {
-
     localStorage.removeItem("hospitalToken");
     localStorage.removeItem("hospitalRole");
     localStorage.removeItem("hospitalEmail");
     localStorage.removeItem("hospitalPatientId");
 
     alert("Logged out successfully.");
-
     window.location.replace("/index.html");
 }
 
 
 // ==========================================
-// LOAD DOCTORS - HOMEPAGE ONLY FOUR
+// LOAD DOCTORS - HOMEPAGE ONLY THREE
 // ==========================================
 
 async function loadDoctors() {
-
     const doctorList = document.getElementById("doctor-list");
 
     if (!doctorList) return;
 
     try {
-
         const response = await fetch("/api/doctors", {
             method: "GET",
-            headers: {
-                "Accept": "application/json"
-            }
+            headers: { "Accept": "application/json" }
         });
 
         const text = await response.text();
@@ -302,16 +258,11 @@ async function loadDoctors() {
             return;
         }
 
-        // Show only four doctors on the homepage.
-        const previewDoctors = doctors.slice(0, 4);
-
-        previewDoctors.forEach(doctor => {
-
+        doctors.slice(0, 3).forEach(doctor => {
             const card = document.createElement("div");
             card.className = "feature-card";
 
             const photo = document.createElement("img");
-
             photo.alt = doctor.fullname || "Doctor";
             photo.style.width = "100%";
             photo.style.height = "190px";
@@ -338,7 +289,8 @@ async function loadDoctors() {
 
             const experience = document.createElement("p");
             experience.textContent =
-                "Experience: " + (doctor.experience ?? "Not specified") + " years";
+                "Experience: " +
+                (doctor.experience ?? "Not specified") + " years";
 
             const fee = document.createElement("p");
             fee.textContent =
@@ -352,9 +304,14 @@ async function loadDoctors() {
 
             const bookLink = document.createElement("a");
             bookLink.className = "secondary-btn";
-            bookLink.textContent = "Book Appointment";
+
+            bookLink.textContent = doctor.available
+                ? "Book Appointment"
+                : "Currently Unavailable";
+
             bookLink.href = doctor.available
-                ? "/dashboard.html?doctorId=" + encodeURIComponent(doctor.id)
+                ? "/dashboard.html?doctorId=" +
+                encodeURIComponent(doctor.id)
                 : "javascript:void(0)";
 
             if (!doctor.available) {
@@ -362,43 +319,161 @@ async function loadDoctors() {
                 bookLink.style.pointerEvents = "none";
             }
 
-            card.appendChild(photo);
-            card.appendChild(name);
-            card.appendChild(specialization);
-            card.appendChild(qualification);
-            card.appendChild(experience);
-            card.appendChild(fee);
-            card.appendChild(status);
-            card.appendChild(bookLink);
+            [
+                photo,
+                name,
+                specialization,
+                qualification,
+                experience,
+                fee,
+                status,
+                bookLink
+            ].forEach(element => card.appendChild(element));
 
             doctorList.appendChild(card);
-
         });
 
     } catch (error) {
-
         console.error("Doctor loading error:", error);
-
         doctorList.innerHTML =
             "<p>Unable to load doctors. Please try again.</p>";
-
     }
 }
 
 
 // ==========================================
-// BOOK APPOINTMENT
+// BOOK APPOINTMENT + DEMO PAYMENT
 // ==========================================
 
-const bookingForm = document.getElementById("booking-form");
+let pendingAppointment = null;
 
-if (bookingForm) {
+
+// ==========================================
+// CREATE APPOINTMENT AFTER PAYMENT
+// ==========================================
+
+async function createAppointment(paymentMethod) {
+
+    if (!pendingAppointment) {
+        throw new Error(
+            "Appointment details are missing. Please submit the form again."
+        );
+    }
+
+    const token = localStorage.getItem("hospitalToken");
+
+    if (!token) {
+        throw new Error("Please login before booking your appointment.");
+    }
+
+    const {
+        patientId,
+        email,
+        doctorId,
+        appointment
+    } = pendingAppointment;
+
+    const response = await fetch(
+        `/api/appointments?patientid=${encodeURIComponent(patientId)}&email=${encodeURIComponent(email)}&doctorid=${encodeURIComponent(doctorId)}`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify(appointment)
+        }
+    );
+
+    const responseText = await response.text();
+    let data = {};
+
+    try {
+        data = responseText ? JSON.parse(responseText) : {};
+    } catch {
+        throw new Error("Invalid booking response from server.");
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data.error ||
+            data.message ||
+            "Booking failed. HTTP " + response.status
+        );
+    }
+
+    const paymentMessage =
+        document.getElementById("payment-message");
+
+    if (paymentMessage) {
+        paymentMessage.style.color = "#287A45";
+
+        paymentMessage.textContent =
+            paymentMethod === "CASH"
+                ? "Appointment booked. Please pay the consultation fee at the hospital."
+                : "Demo payment successful. Appointment booked. No real money was transferred.";
+    }
+
+    alert(
+        paymentMethod === "CASH"
+            ? "Appointment booked! Please pay at the hospital."
+            : "Demo payment successful! Appointment booked. No real money was transferred."
+    );
+
+    console.log("Appointment details:", data);
+
+    const form = document.getElementById("booking-form");
+
+    if (form) {
+        form.reset();
+    }
 
     const patientIdInput = document.getElementById("patientId");
     const patientEmailInput = document.getElementById("patientEmail");
+    const doctorIdInput = document.getElementById("doctorId");
 
-    const savedPatientId = localStorage.getItem("hospitalPatientId");
-    const savedEmail = localStorage.getItem("hospitalEmail");
+    if (patientIdInput) {
+        patientIdInput.value = patientId;
+    }
+
+    if (patientEmailInput) {
+        patientEmailInput.value = email;
+    }
+
+    if (doctorIdInput) {
+        doctorIdInput.value = doctorId;
+    }
+
+    const paymentSection =
+        document.getElementById("payment-section");
+
+    if (paymentSection) {
+        paymentSection.style.display = "none";
+    }
+
+    pendingAppointment = null;
+}
+
+
+// ==========================================
+// INITIALIZE BOOKING AND PAYMENT
+// ==========================================
+
+function initializeBookingAndPayment() {
+
+    const bookingForm = document.getElementById("booking-form");
+
+    if (!bookingForm) return;
+
+    const patientIdInput = document.getElementById("patientId");
+    const patientEmailInput = document.getElementById("patientEmail");
+    const doctorIdInput = document.getElementById("doctorId");
+
+    const savedPatientId =
+        localStorage.getItem("hospitalPatientId");
+
+    const savedEmail =
+        localStorage.getItem("hospitalEmail");
 
     if (patientIdInput && savedPatientId) {
         patientIdInput.value = savedPatientId;
@@ -407,6 +482,45 @@ if (bookingForm) {
     if (patientEmailInput && savedEmail) {
         patientEmailInput.value = savedEmail;
     }
+
+    const queryDoctorId =
+        new URLSearchParams(window.location.search).get("doctorId");
+
+    if (doctorIdInput && queryDoctorId) {
+        doctorIdInput.value = queryDoctorId;
+    }
+
+    const paymentMethod =
+        document.getElementById("payment-method");
+
+    const upiPayment =
+        document.getElementById("upi-payment");
+
+    const cardPayment =
+        document.getElementById("card-payment");
+
+    const demoQR =
+        document.getElementById("demo-qr");
+
+    const feeElement =
+        document.getElementById("consultation-fee");
+
+    const paymentSection =
+        document.getElementById("payment-section");
+
+    const paymentMessage =
+        document.getElementById("payment-message");
+
+    const paymentSuccessButton =
+        document.getElementById("payment-success");
+
+    const paymentFailedButton =
+        document.getElementById("payment-failed");
+
+
+    // ==========================================
+    // STEP 1: SUBMIT APPOINTMENT DETAILS
+    // ==========================================
 
     bookingForm.addEventListener("submit", async function(event) {
 
@@ -419,22 +533,35 @@ if (bookingForm) {
             return;
         }
 
-        const patientId = patientIdInput.value.trim();
-        const email = patientEmailInput.value.trim();
-        const doctorId = document.getElementById("doctorId").value.trim();
+        const patientId = patientIdInput
+            ? patientIdInput.value.trim()
+            : "";
+
+        const email = patientEmailInput
+            ? patientEmailInput.value.trim()
+            : "";
+
+        const doctorId = doctorIdInput
+            ? doctorIdInput.value.trim()
+            : "";
 
         const appointmentDate =
-            document.getElementById("appointmentDate").value;
+            document.getElementById("appointmentDate")?.value;
 
         const appointmentTime =
-            document.getElementById("appointmentTime").value;
+            document.getElementById("appointmentTime")?.value;
 
         const reason =
-            document.getElementById("reason").value.trim();
+            document.getElementById("reason")?.value.trim();
 
-        if (!patientId || !email || !doctorId ||
-            !appointmentDate || !appointmentTime || !reason) {
-
+        if (
+            !patientId ||
+            !email ||
+            !doctorId ||
+            !appointmentDate ||
+            !appointmentTime ||
+            !reason
+        ) {
             alert("Please fill in all appointment details.");
             return;
         }
@@ -451,54 +578,297 @@ if (bookingForm) {
 
         try {
 
-            const response = await fetch(
-                `/api/appointments?patientid=${encodeURIComponent(patientId)}&email=${encodeURIComponent(email)}&doctorid=${encodeURIComponent(doctorId)}`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": "Bearer " + token
-                    },
-                    body: JSON.stringify(appointment)
-                }
-            );
+            // Fetch doctor information.
 
-            const responseText = await response.text();
-            let data = {};
+            const doctorResponse = await fetch("/api/doctors", {
+                method: "GET",
+                headers: { "Accept": "application/json" }
+            });
+
+            const doctorText = await doctorResponse.text();
+            let doctors = [];
 
             try {
-                data = responseText ? JSON.parse(responseText) : {};
+                doctors = doctorText ? JSON.parse(doctorText) : [];
             } catch {
-                throw new Error("Invalid booking response from server.");
+                throw new Error("Invalid doctor response from server.");
             }
 
-            if (!response.ok) {
+            if (!doctorResponse.ok || !Array.isArray(doctors)) {
+                throw new Error("Unable to retrieve doctor details.");
+            }
+
+            const selectedDoctor = doctors.find(
+                doctor => String(doctor.id) === String(doctorId)
+            );
+
+            if (!selectedDoctor) {
+                throw new Error("Selected doctor was not found.");
+            }
+
+            if (selectedDoctor.available === false) {
+                throw new Error("This doctor is currently unavailable.");
+            }
+
+            const fee = Number(selectedDoctor.consultationFee);
+
+            if (!Number.isFinite(fee) || fee < 0) {
                 throw new Error(
-                    data.error ||
-                    data.message ||
-                    "Booking failed. HTTP " + response.status
+                    "Consultation fee is not available for this doctor."
                 );
             }
 
-            alert("Appointment booked successfully!");
+            pendingAppointment = {
+                patientId: patientId,
+                email: email,
+                doctorId: doctorId,
+                appointment: appointment,
+                fee: fee
+            };
 
-            console.log("Appointment details:", data);
+            if (!feeElement || !paymentSection || !paymentMethod) {
+                throw new Error(
+                    "Payment section was not found. Check dashboard.html."
+                );
+            }
 
-            bookingForm.reset();
+            feeElement.textContent = "₹" + fee.toFixed(2);
 
-            patientIdInput.value = patientId;
-            patientEmailInput.value = email;
-            document.getElementById("doctorId").value = doctorId;
+            paymentMethod.value = "";
+
+            if (upiPayment) {
+                upiPayment.style.display = "none";
+            }
+
+            if (cardPayment) {
+                cardPayment.style.display = "none";
+            }
+
+            if (demoQR) {
+                demoQR.innerHTML = "";
+            }
+
+            if (paymentMessage) {
+                paymentMessage.textContent = "";
+                paymentMessage.style.color = "";
+            }
+
+            if (paymentSuccessButton) {
+                paymentSuccessButton.textContent = "Simulate Paid";
+            }
+
+            if (paymentFailedButton) {
+                paymentFailedButton.style.display = "block";
+            }
+
+            paymentSection.style.display = "block";
+
+            paymentSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
 
         } catch (error) {
-
-            console.error("Booking error:", error);
+            console.error("Appointment preparation error:", error);
             alert(error.message);
-
         }
-
     });
 
+
+    // ==========================================
+    // STEP 2: SELECT PAYMENT METHOD
+    // ==========================================
+
+    if (paymentMethod) {
+
+        paymentMethod.addEventListener("change", function() {
+
+            const method = paymentMethod.value;
+
+            if (upiPayment) {
+                upiPayment.style.display = "none";
+            }
+
+            if (cardPayment) {
+                cardPayment.style.display = "none";
+            }
+
+            if (demoQR) {
+                demoQR.innerHTML = "";
+            }
+
+            if (paymentMessage) {
+                paymentMessage.textContent = "";
+                paymentMessage.style.color = "";
+            }
+
+            if (method === "CASH") {
+
+                if (paymentSuccessButton) {
+                    paymentSuccessButton.textContent =
+                        "Confirm Booking - Pay at Hospital";
+                }
+
+                if (paymentFailedButton) {
+                    paymentFailedButton.style.display = "none";
+                }
+
+            } else {
+
+                if (paymentSuccessButton) {
+                    paymentSuccessButton.textContent = "Simulate Paid";
+                }
+
+                if (paymentFailedButton) {
+                    paymentFailedButton.style.display = "block";
+                }
+
+                if (method === "UPI") {
+
+                    if (upiPayment) {
+                        upiPayment.style.display = "block";
+                    }
+
+                    if (demoQR) {
+
+                        if (typeof QRCode !== "undefined") {
+
+                            new QRCode(demoQR, {
+                                text: "CAREPLUS-DEMO-PAYMENT-NOT-REAL",
+                                width: 190,
+                                height: 190
+                            });
+
+                        } else {
+
+                            demoQR.textContent =
+                                "QR generator unavailable. This is a demo only.";
+                        }
+                    }
+
+                } else if (method === "CARD") {
+
+                    if (cardPayment) {
+                        cardPayment.style.display = "block";
+                    }
+                }
+            }
+        });
+    }
+
+
+    // ==========================================
+    // STEP 3: PAYMENT SUCCESS
+    // ==========================================
+
+    if (paymentSuccessButton) {
+
+        paymentSuccessButton.addEventListener("click", async function() {
+
+            const method = paymentMethod
+                ? paymentMethod.value
+                : "";
+
+            if (!pendingAppointment) {
+
+                if (paymentMessage) {
+                    paymentMessage.textContent =
+                        "Please submit your appointment details first.";
+                }
+
+                return;
+            }
+
+            if (!method) {
+
+                if (paymentMessage) {
+                    paymentMessage.textContent =
+                        "Please select a payment method.";
+                }
+
+                return;
+            }
+
+            paymentSuccessButton.disabled = true;
+
+            if (paymentFailedButton) {
+                paymentFailedButton.disabled = true;
+            }
+
+            paymentSuccessButton.textContent = "Processing...";
+
+            if (paymentMessage) {
+                paymentMessage.textContent = "Processing...";
+                paymentMessage.style.color = "";
+            }
+
+            try {
+
+                await createAppointment(method);
+
+            } catch (error) {
+
+                console.error("Booking error:", error);
+
+                if (paymentMessage) {
+                    paymentMessage.textContent = error.message;
+                    paymentMessage.style.color = "#B83B3B";
+                }
+
+                alert(error.message);
+
+            } finally {
+
+                paymentSuccessButton.disabled = false;
+
+                if (paymentFailedButton) {
+                    paymentFailedButton.disabled = false;
+                }
+
+                if (pendingAppointment) {
+                    paymentSuccessButton.textContent =
+                        method === "CASH"
+                            ? "Confirm Booking - Pay at Hospital"
+                            : "Simulate Paid";
+                }
+            }
+        });
+    }
+
+
+    // ==========================================
+    // STEP 4: PAYMENT FAILURE
+    // ==========================================
+
+    if (paymentFailedButton) {
+
+        paymentFailedButton.addEventListener("click", function() {
+
+            if (!pendingAppointment) {
+
+                if (paymentMessage) {
+                    paymentMessage.textContent =
+                        "Please submit your appointment details first.";
+                }
+
+                return;
+            }
+
+            if (paymentMethod && paymentMethod.value === "CASH") {
+                return;
+            }
+
+            if (paymentMessage) {
+                paymentMessage.textContent =
+                    "Payment Failed! Your appointment has not been booked. Please try again.";
+
+                paymentMessage.style.color = "#B83B3B";
+            }
+
+            alert("Payment Failed! No appointment was created.");
+
+        });
+    }
 }
 
 
@@ -539,7 +909,9 @@ function loadMyAppointments() {
             try {
                 data = text ? JSON.parse(text) : [];
             } catch {
-                throw new Error("Invalid appointment response from server.");
+                throw new Error(
+                    "Invalid appointment response from server."
+                );
             }
 
             if (!response.ok) {
@@ -552,6 +924,7 @@ function loadMyAppointments() {
 
             return data;
         })
+
         .then(appointments => {
 
             const appointmentList =
@@ -562,7 +935,8 @@ function loadMyAppointments() {
             appointmentList.innerHTML = "";
 
             if (!Array.isArray(appointments) || appointments.length === 0) {
-                appointmentList.innerHTML = "<p>No appointments found.</p>";
+                appointmentList.innerHTML =
+                    "<p>No appointments found.</p>";
                 return;
             }
 
@@ -572,38 +946,100 @@ function loadMyAppointments() {
                 card.className = "feature-card";
 
                 const heading = document.createElement("h3");
-                heading.textContent = "Appointment #" + appointment.id;
+                heading.textContent =
+                    "Appointment #" + appointment.id;
 
                 const date = document.createElement("p");
-                date.textContent = "Date: " + appointment.appointmentDate;
+                date.textContent =
+                    "Date: " + appointment.appointmentDate;
 
-                const time = document.createElement("p");
-                time.textContent = "Time: " + appointment.appointmentTime;
+                const formattedTime = new Date(
+                    "2000-01-01T" + appointment.appointmentTime
+                ).toLocaleTimeString("en-IN", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true
+                });
+
+                time.textContent = "Time: " + formattedTime;
 
                 const status = document.createElement("p");
-                status.textContent = "Status: " + appointment.status;
+                status.textContent =
+                    "Status: " + appointment.status;
 
                 const reason = document.createElement("p");
-                reason.textContent = "Reason: " + appointment.reason;
+                reason.textContent =
+                    "Reason: " + appointment.reason;
 
-                card.appendChild(heading);
-                card.appendChild(date);
-                card.appendChild(time);
-                card.appendChild(status);
-                card.appendChild(reason);
+                [
+                    heading,
+                    date,
+                    time,
+                    status,
+                    reason
+                ].forEach(element => card.appendChild(element));
 
                 appointmentList.appendChild(card);
-
             });
-
         })
-        .catch(error => {
 
+        .catch(error => {
             console.error("Appointment history error:", error);
             alert(error.message);
+        });
+}
 
+
+// ==========================================
+// LOAD SPECIALITY DOCTOR COUNTS
+// ==========================================
+
+async function loadDepartmentCounts() {
+
+    const countElements = document.querySelectorAll(
+        ".department-count[data-speciality]"
+    );
+
+    if (countElements.length === 0) return;
+
+    try {
+
+        const response = await fetch("/api/doctors");
+
+        if (!response.ok) {
+            throw new Error("Unable to load doctors.");
+        }
+
+        const doctors = await response.json();
+
+        if (!Array.isArray(doctors)) {
+            throw new Error("Invalid doctor list.");
+        }
+
+        countElements.forEach(element => {
+
+            const speciality =
+                element.dataset.speciality.trim().toLowerCase();
+
+            const count = doctors.filter(doctor =>
+                doctor.specialization &&
+                doctor.specialization.trim().toLowerCase() === speciality
+            ).length;
+
+            element.textContent =
+                count + (count === 1
+                    ? " doctor available"
+                    : " doctors available");
         });
 
+    } catch (error) {
+
+        console.error("Speciality count error:", error);
+
+        countElements.forEach(element => {
+            element.textContent = "Doctor count unavailable";
+        });
+    }
 }
 
 
@@ -618,5 +1054,11 @@ document.addEventListener("DOMContentLoaded", function() {
     if (document.getElementById("doctor-list")) {
         loadDoctors();
     }
+
+    if (document.getElementById("booking-form")) {
+        initializeBookingAndPayment();
+    }
+
+    loadDepartmentCounts();
 
 });

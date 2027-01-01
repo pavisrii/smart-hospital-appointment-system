@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Specialities | CarePlus Hospitals</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .specialities-section {
+            padding: 65px 5% 55px;
+            min-height: 85vh;
+            background: #FBF8F2;
+        }
+
+        .specialities-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .specialities-heading .eyebrow {
+            color: #987052;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+        }
+
+        .specialities-heading h1 {
+            font-family: 'Playfair Display', serif;
+            color: #3B2419;
+            font-size: clamp(30px, 4vw, 42px);
+            margin: 10px 0;
+        }
+
+        .specialities-heading p {
+            color: #81746A;
+            font-size: 15px;
+        }
+
+        .specialities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .speciality-card {
+            background: #fff;
+            border: 1px solid #E8DED2;
+            border-radius: 16px;
+            padding: 27px 25px;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            transition: transform .25s ease,
+            box-shadow .25s ease,
+            border-color .25s ease;
+        }
+
+        .speciality-card:hover {
+            transform: translateY(-5px);
+            border-color: #987052;
+            box-shadow: 0 10px 25px rgba(59,36,25,.09);
+        }
+
+        .speciality-icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .speciality-card h2 {
+            color: #3B2419;
+            font-size: 20px;
+            margin: 0 0 9px;
+        }
+
+        .speciality-card p {
+            color: #81746A;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 18px;
+        }
+
+        .speciality-link {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #6B422D;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .speciality-link:hover {
+            color: #3B2419;
+            text-decoration: underline;
+        }
+
+        .specialities-footer {
+            text-align: center;
+            color: #81746A;
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .specialities-grid {
+                grid-template-columns: repeat(2, minmax(0,1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .specialities-section {
+                padding: 45px 5%;
+            }
+
+            .specialities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .speciality-card {
+                min-height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="specialities-section">
+
+    <div class="specialities-heading">
+        <p class="eyebrow">OUR SPECIALITIES</p>
+        <h1>Healthcare for every need.</h1>
+        <p>Find the right care for your health needs.</p>
+    </div>
+
+    <div class="specialities-grid">
+
+        <article class="speciality-card">
+            <div class="speciality-icon">❤️</div>
+            <h2>Cardiology</h2>
+            <p>Specialized care for heart and blood vessel conditions.</p>
+            <a class="speciality-link" href="department-details.html?department=cardiology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🩺</div>
+            <h2>General Medicine</h2>
+            <p>Diagnosis and treatment of common illnesses and general health conditions.</p>
+            <a class="speciality-link" href="department-details.html?department=general-medicine">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">✨</div>
+            <h2>Dermatology</h2>
+            <p>Care for skin, hair and nail conditions, including acne and allergies.</p>
+            <a class="speciality-link" href="department-details.html?department=dermatology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🌸</div>
+            <h2>Gynecology</h2>
+            <p>Women's reproductive healthcare, menstrual concerns and pregnancy-related care.</p>
+            <a class="speciality-link" href="department-details.html?department=gynecology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">👁️</div>
+            <h2>Ophthalmology</h2>
+            <p>Eye examinations, vision care and treatment of eye disorders.</p>
+            <a class="speciality-link" href="department-details.html?department=ophthalmology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🦴</div>
+            <h2>Orthopedics</h2>
+            <p>Care for bone, joint, muscle and ligament conditions and injuries.</p>
+            <a class="speciality-link" href="department-details.html?department=orthopedics">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">👂</div>
+            <h2>ENT</h2>
+            <p>Treatment for ear, nose and throat conditions, hearing and sinus problems.</p>
+            <a class="speciality-link" href="department-details.html?department=ent">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🧠</div>
+            <h2>Neurology</h2>
+            <p>Specialized care for the brain, spinal cord and nervous system.</p>
+            <a class="speciality-link" href="department-details.html?department=neurology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">👶</div>
+            <h2>Pediatrics</h2>
+            <p>Healthcare for infants, children and adolescents, including routine check-ups.</p>
+            <a class="speciality-link" href="department-details.html?department=pediatrics">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">💚</div>
+            <h2>Psychiatry</h2>
+            <p>Medical assessment and care for mental and emotional health conditions.</p>
+            <a class="speciality-link" href="department-details.html?department=psychiatry">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🏥</div>
+            <h2>Oncology</h2>
+            <p>Specialized care for cancer evaluation, treatment planning and follow-up.</p>
+            <a class="speciality-link" href="department-details.html?department=oncology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🩺</div>
+            <h2>Urology</h2>
+            <p>Care for urinary tract conditions and male reproductive health.</p>
+            <a class="speciality-link" href="department-details.html?department=urology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🫀</div>
+            <h2>Gastroenterology</h2>
+            <p>Care for digestive conditions involving the stomach, intestines and liver.</p>
+            <a class="speciality-link" href="department-details.html?department=gastroenterology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🫁</div>
+            <h2>Pulmonology</h2>
+            <p>Diagnosis and treatment of lung diseases and breathing conditions.</p>
+            <a class="speciality-link" href="department-details.html?department=pulmonology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">💧</div>
+            <h2>Nephrology</h2>
+            <p>Medical care for kidney diseases and conditions affecting kidney function.</p>
+            <a class="speciality-link" href="department-details.html?department=nephrology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🦷</div>
+            <h2>Dentistry</h2>
+            <p>Preventive and restorative care for teeth, gums and overall oral health.</p>
+            <a class="speciality-link" href="department-details.html?department=dentistry">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🧬</div>
+            <h2>Endocrinology</h2>
+            <p>Care for hormone-related conditions, including diabetes and thyroid disorders.</p>
+            <a class="speciality-link" href="department-details.html?department=endocrinology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🦵</div>
+            <h2>Rheumatology</h2>
+            <p>Treatment for arthritis and inflammatory conditions affecting joints and muscles.</p>
+            <a class="speciality-link" href="department-details.html?department=rheumatology">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🚑</div>
+            <h2>Emergency &amp; Trauma Care</h2>
+            <p>Urgent medical assessment and treatment for serious illness and injuries.</p>
+            <a class="speciality-link" href="department-details.html?department=emergency-trauma">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🏃</div>
+            <h2>Physiotherapy &amp; Rehabilitation</h2>
+            <p>Support to restore movement, strength and function after injury or surgery.</p>
+            <a class="speciality-link" href="department-details.html?department=physiotherapy">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🩻</div>
+            <h2>Radiology &amp; Imaging</h2>
+            <p>Diagnostic imaging services such as X-ray, ultrasound, CT and MRI.</p>
+            <a class="speciality-link" href="department-details.html?department=radiology">Explore Department →</a>
+        </article>
+
+        <!-- Dietetics & Nutrition -->
+        <article class="speciality-card">
+            <div class="speciality-icon">🥗</div>
+            <h2>Dietetics &amp; Nutrition</h2>
+            <p>Personalized nutrition guidance and diet planning for better health.</p>
+            <a class="speciality-link" href="department-details.html?department=nutrition">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🩺</div>
+            <h2>General Surgery</h2>
+            <p>Surgical evaluation and treatment for a range of common conditions.</p>
+            <a class="speciality-link" href="department-details.html?department=general-surgery">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🧠</div>
+            <h2>Neurosurgery</h2>
+            <p>Surgical care for conditions affecting the brain, spine and nervous system.</p>
+            <a class="speciality-link" href="department-details.html?department=neurosurgery">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">🩹</div>
+            <h2>Plastic &amp; Reconstructive Surgery</h2>
+            <p>Reconstructive procedures following injury, illness or congenital conditions.</p>
+            <a class="speciality-link" href="department-details.html?department=plastic-surgery">Explore Department →</a>
+        </article>
+
+        <article class="speciality-card">
+            <div class="speciality-icon">💉</div>
+            <h2>Anaesthesiology</h2>
+            <p>Specialist care for anaesthesia, pain control and patient safety during procedures.</p>
+            <a class="speciality-link" href="department-details.html?department=anaesthesiology">Explore Department →</a>
+        </article>
+
+    </div>
+</section>
+
+<footer class="specialities-footer">
+    © 2027 CarePlus Hospitals. All Rights Reserved.
+</footer>
+
+</body>
+</html>

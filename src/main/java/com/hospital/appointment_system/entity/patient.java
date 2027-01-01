@@ -15,7 +15,6 @@ public class patient {
     @NotBlank
     private String fullname;
 
-
     @Email
     @Column(unique = true)
     private String email;
@@ -25,7 +24,7 @@ public class patient {
 
     @Min(1)
     @Max(120)
-    private int age;
+    private Integer age;
 
     private String gender;
 
@@ -33,7 +32,7 @@ public class patient {
     }
 
     public patient(String fullname, String email,
-                   String phone, int age, String gender) {
+                   String phone, Integer age, String gender) {
         this.fullname = fullname;
         this.email = email;
         this.phone = phone;
@@ -69,11 +68,11 @@ public class patient {
         this.phone = phone;
     }
 
-    public int getAge() {
+    public Integer getAge() {
         return age;
     }
 
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
 
