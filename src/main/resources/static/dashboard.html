@@ -204,23 +204,25 @@
                 required
         >
 
-        <label for="appointmentTime">Appointment Time</label>
+        <label>Appointment Time</label>
 
-        <select id="appointmentTime" required
-                style="width:100%;padding:14px;border:1px solid #D9C9B9;
-        border-radius:6px;background:#FBF8F2;font-size:15px;
-        color:#3B2419;">
+        <div class="slot-legend">
+            <span class="legend-available">● Available</span>
+            <span class="legend-booked">● Booked</span>
+        </div>
 
-            <option value="">Select Appointment Time</option>
-            <option value="09:00">09:00 AM</option>
-            <option value="10:00">10:00 AM</option>
-            <option value="11:00">11:00 AM</option>
-            <option value="12:00">12:00 PM</option>
-            <option value="13:00">01:00 PM</option>
-            <option value="14:00">02:00 PM</option>
-            <option value="15:00">03:00 PM</option>
-            <option value="16:00">04:00 PM</option>
-            <option value="17:00">05:00 PM</option>
+        <div id="appointment-slots" class="appointment-slots">
+
+            <p>Select a date to view available slots.</p>
+
+        </div>
+
+        <input
+                type="hidden"
+                id="appointmentTime"
+                required
+        >
+
 
         </select>
 
@@ -277,28 +279,65 @@
             </div>
 
         </div>
+        <div id="cardPayment" style="display: none;">
+
+            <h3>Card Payment</h3>
+
+            <label for="cardHolder">Cardholder Name</label>
+            <input
+                    type="text"
+                    id="cardHolder"
+                    placeholder="Enter name on card"
+                    autocomplete="off"
+            >
+
+            <label for="cardNumber">Card Number</label>
+            <input
+                    type="text"
+                    id="cardNumber"
+                    placeholder="1234 5678 9012 3456"
+                    maxlength="19"
+                    inputmode="numeric"
+                    autocomplete="off"
+            >
+
+            <div class="card-details">
+
+                <div>
+                    <label for="cardExpiry">Expiry Date</label>
+                    <input
+                            type="text"
+                            id="cardExpiry"
+                            placeholder="MM/YY"
+                            maxlength="5"
+                            inputmode="numeric"
+                            autocomplete="off"
+                    >
+                </div>
+
+                <div>
+                    <label for="cardCVV">CVV</label>
+                    <input
+                            type="password"
+                            id="cardCVV"
+                            placeholder="123"
+                            maxlength="4"
+                            inputmode="numeric"
+                            autocomplete="off"
+                    >
+                </div>
+
+            </div>
+
+            <p id="cardError" style="color: red;"></p>
+
+        </div>
 
         <div id="card-payment" style="display:none;margin-top:20px;">
             <p>Demo card payment selected. No card details are required.</p>
         </div>
 
-        <div style="display:flex;gap:12px;margin-top:25px;">
 
-            <button type="button" id="payment-success"
-                    style="flex:1;padding:15px;background:#287A45;
-            color:white;border:0;border-radius:6px;
-            font-size:15px;font-weight:bold;cursor:pointer;">
-                Simulate Paid
-            </button>
-
-            <button type="button" id="payment-failed"
-                    style="flex:1;padding:15px;background:#B83B3B;
-            color:white;border:0;border-radius:6px;
-            font-size:15px;font-weight:bold;cursor:pointer;">
-                Simulate Failed
-            </button>
-
-        </div>
 
         <p id="payment-message" style="margin-top:15px;"></p>
 

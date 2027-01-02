@@ -497,6 +497,7 @@ function initializeBookingAndPayment() {
         document.getElementById("upi-payment");
 
     const cardPayment =
+        document.getElementById("cardPayment") ||
         document.getElementById("card-payment");
 
     const demoQR =
@@ -756,6 +757,48 @@ function initializeBookingAndPayment() {
         });
     }
 
+    // ==========================================
+// CARD DETAILS VALIDATION (DEMO ONLY)
+// ==========================================
+
+    const cardHolder = document.getElementById("cardHolder");
+    const cardNumber = document.getElementById("cardNumber");
+    const cardExpiry = document.getElementById("cardExpiry");
+    const cardCVV = document.getElementById("cardCVV");
+    const cardError = document.getElementById("cardError");
+
+// Format card number into groups of 4
+    if (cardNumber) {
+        cardNumber.addEventListener("input", function() {
+
+            let value = cardNumber.value.replace(/\D/g, "").slice(0, 19);
+
+            cardNumber.value = value.replace(/(.{4})/g, "$1 ").trim();
+
+        });
+    }
+
+// Format expiry as MM/YY
+    if (cardExpiry) {
+        cardExpiry.addEventListener("input", function() {
+
+            let value = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
+
+            if (value.length >= 3) {
+                value = value.slice(0, 2) + "/" + value.slice(2);
+            }
+
+            cardExpiry.value = value;
+
+        });
+    }
+
+// Allow only numbers in CVV
+    if (cardCVV) {
+        cardCVV.addEventListener("input", function() {
+            cardCVV.value = cardCVV.value.replace(/\D/g, "").slice(0, 4);
+        });
+    }
 
     // ==========================================
     // STEP 3: PAYMENT SUCCESS
@@ -765,28 +808,62 @@ function initializeBookingAndPayment() {
 
         paymentSuccessButton.addEventListener("click", async function() {
 
-            const method = paymentMethod
-                ? paymentMethod.value
-                : "";
+            const method = paymentMethod ? paymentMethod.value : "";
 
             if (!pendingAppointment) {
-
                 if (paymentMessage) {
                     paymentMessage.textContent =
                         "Please submit your appointment details first.";
                 }
-
                 return;
             }
 
             if (!method) {
-
                 if (paymentMessage) {
                     paymentMessage.textContent =
                         "Please select a payment method.";
                 }
-
                 return;
+            }
+
+            // Demo-only format checks. Never enter real payment-card details.
+            if (method === "CARD") {
+
+                if (!cardHolder || !cardNumber || !cardExpiry || !cardCVV || !cardError) {
+                    if (paymentMessage) {
+                        paymentMessage.textContent =
+                            "Card form is incomplete. Please check dashboard.html.";
+                        paymentMessage.style.color = "#B83B3B";
+                    }
+                    return;
+                }
+
+                const name = cardHolder.value.trim();
+                const number = cardNumber.value.replace(/\s/g, "");
+                const expiry = cardExpiry.value.trim();
+                const cvv = cardCVV.value.trim();
+
+                if (!name) {
+                    cardError.textContent = "Enter cardholder name.";
+                    return;
+                }
+
+                if (!/^\d{16}$/.test(number)) {
+                    cardError.textContent = "Enter a 16-digit fictional demo number.";
+                    return;
+                }
+
+                if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+                    cardError.textContent = "Enter expiry in MM/YY format.";
+                    return;
+                }
+
+                if (!/^\d{3,4}$/.test(cvv)) {
+                    cardError.textContent = "Enter a 3 or 4-digit fictional demo CVV.";
+                    return;
+                }
+
+                cardError.textContent = "";
             }
 
             paymentSuccessButton.disabled = true;
@@ -803,11 +880,8 @@ function initializeBookingAndPayment() {
             }
 
             try {
-
                 await createAppointment(method);
-
             } catch (error) {
-
                 console.error("Booking error:", error);
 
                 if (paymentMessage) {
@@ -816,9 +890,7 @@ function initializeBookingAndPayment() {
                 }
 
                 alert(error.message);
-
             } finally {
-
                 paymentSuccessButton.disabled = false;
 
                 if (paymentFailedButton) {
@@ -826,10 +898,9 @@ function initializeBookingAndPayment() {
                 }
 
                 if (pendingAppointment) {
-                    paymentSuccessButton.textContent =
-                        method === "CASH"
-                            ? "Confirm Booking - Pay at Hospital"
-                            : "Simulate Paid";
+                    paymentSuccessButton.textContent = method === "CASH"
+                        ? "Confirm Booking - Pay at Hospital"
+                        : "Simulate Paid";
                 }
             }
         });
@@ -870,7 +941,86 @@ function initializeBookingAndPayment() {
         });
     }
 }
+// ==========================================
+// LOAD APPOINTMENT SLOTS
+// ==========================================
 
+async function loadAppointmentSlots() {
+
+    const doctorId = document.getElementById("doctorId")?.value;
+    const date = document.getElementById("appointmentDate")?.value;
+
+    const slotsContainer = document.getElementById("appointment-slots");
+    const appointmentTime = document.getElementById("appointmentTime");
+
+    if (!doctorId || !date || !slotsContainer) {
+        return;
+    }
+
+    if (appointmentTime) {
+        appointmentTime.value = "";
+    }
+    slotsContainer.innerHTML = "<p>Loading slots...</p>";
+
+    try {
+
+        const response = await fetch(
+            `/api/appointments/available?doctorid=${encodeURIComponent(doctorId)}&date=${encodeURIComponent(date)}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load appointment slots.");
+        }
+
+        const slots = await response.json();
+
+        if (!Array.isArray(slots)) {
+            throw new Error("Invalid appointment slot response.");
+        }
+
+        slotsContainer.innerHTML = "";
+
+        slots.forEach(slot => {
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = slot.time.substring(0, 5);
+            button.classList.add("slot-button");
+
+            if (slot.available) {
+
+                button.classList.add("available");
+
+                button.addEventListener("click", function () {
+
+                    if (appointmentTime) {
+                        appointmentTime.value = slot.time.substring(0, 5);
+                    }
+
+                    document.querySelectorAll(".slot-button")
+                        .forEach(btn => btn.classList.remove("selected"));
+
+                    button.classList.add("selected");
+                });
+
+            } else {
+
+                button.classList.add("booked");
+                button.disabled = true;
+                button.textContent += " - Booked";
+            }
+
+            slotsContainer.appendChild(button);
+        });
+
+    } catch (error) {
+
+        console.error("Slot loading error:", error);
+
+        slotsContainer.innerHTML =
+            "<p>Unable to load slots. Please try again.</p>";
+    }
+}
 
 // ==========================================
 // LOAD MY APPOINTMENTS
@@ -952,6 +1102,8 @@ function loadMyAppointments() {
                 const date = document.createElement("p");
                 date.textContent =
                     "Date: " + appointment.appointmentDate;
+
+                const time = document.createElement("p");
 
                 const formattedTime = new Date(
                     "2000-01-01T" + appointment.appointmentTime
@@ -1056,7 +1208,23 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     if (document.getElementById("booking-form")) {
+
         initializeBookingAndPayment();
+
+        const doctorIdInput = document.getElementById("doctorId");
+        const appointmentDateInput = document.getElementById("appointmentDate");
+
+        if (doctorIdInput) {
+            doctorIdInput.addEventListener("change", loadAppointmentSlots);
+        }
+
+        if (appointmentDateInput) {
+            appointmentDateInput.addEventListener("change", loadAppointmentSlots);
+        }
+
+        if (doctorIdInput?.value && appointmentDateInput?.value) {
+            loadAppointmentSlots();
+        }
     }
 
     loadDepartmentCounts();

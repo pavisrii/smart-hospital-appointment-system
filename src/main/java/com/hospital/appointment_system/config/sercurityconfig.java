@@ -70,11 +70,10 @@ public class sercurityconfig {
                         ).permitAll()
 
                         // Appointment booking
-                        .requestMatchers(
-                                HttpMethod.POST,
-                                "/api/appointments"
-                        ).permitAll()
-
+                                .requestMatchers(
+                                        HttpMethod.GET,
+                                        "/api/appointments/available"
+                                ).permitAll()
                         // Admin access
                         .requestMatchers(
                                 "/api/admin",

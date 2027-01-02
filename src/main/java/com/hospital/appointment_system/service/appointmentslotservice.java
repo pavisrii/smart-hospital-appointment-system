@@ -1,8 +1,8 @@
-
 package com.hospital.appointment_system.service;
 
 import com.hospital.appointment_system.entity.appointment;
 import com.hospital.appointment_system.entity.doctor;
+import com.hospital.appointment_system.dto.appointmentslotresponse;
 
 import com.hospital.appointment_system.repository.appointmentrepository;
 import com.hospital.appointment_system.repository.doctorrepository;
@@ -20,7 +20,6 @@ public class appointmentslotservice {
     private final appointmentrepository appointmentrepository;
     private final doctorrepository doctorrepository;
 
-    // Constructor
     public appointmentslotservice(
             appointmentrepository appointmentrepository,
             doctorrepository doctorrepository) {
@@ -29,8 +28,8 @@ public class appointmentslotservice {
         this.doctorrepository = doctorrepository;
     }
 
-    // Get available appointment slots
-    public List<LocalTime> getavailableslots(
+    // Get all appointment slots with their status
+    public List<appointmentslotresponse> getavailableslots(
             Long doctorid,
             LocalDate date) {
 
@@ -81,10 +80,27 @@ public class appointmentslotservice {
             bookedslots.add(bookedTime);
         }
 
-        // Remove booked times from available slots
-        List<LocalTime> availableslots = new ArrayList<>(allslots);
-        availableslots.removeAll(bookedslots);
+        // Create response containing every slot
+        List<appointmentslotresponse> responses =
+                new ArrayList<>();
 
-        return availableslots;
+        for (LocalTime slot : allslots) {
+
+            boolean isAvailable = !bookedslots.contains(slot);
+
+            String status = isAvailable
+                    ? "AVAILABLE"
+                    : "BOOKED";
+
+            responses.add(
+                    new appointmentslotresponse(
+                            slot,
+                            status,
+                            isAvailable
+                    )
+            );
+        }
+
+        return responses;
     }
 }

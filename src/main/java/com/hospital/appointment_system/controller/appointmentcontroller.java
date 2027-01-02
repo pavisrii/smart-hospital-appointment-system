@@ -4,6 +4,7 @@ package com.hospital.appointment_system.controller;
 import com.hospital.appointment_system.entity.appointment;
 import com.hospital.appointment_system.service.appointmentservice;
 import com.hospital.appointment_system.service.appointmentslotservice;
+import com.hospital.appointment_system.dto.appointmentslotresponse;
 
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +38,7 @@ public class appointmentcontroller {
             @RequestBody appointment a) {
 
         appointment saved = appointmentservice.bookappointment(
-                patientid,email, doctorid, a);
+                patientid, email, doctorid, a);
 
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
     }
@@ -87,9 +88,9 @@ public class appointmentcontroller {
         return appointmentservice.getdoctorappointmenthistory(doctorid);
     }
 
-    // Get available appointment slots
+    // Get all appointment slots with their status
     @GetMapping("/available")
-    public ResponseEntity<List<LocalTime>> getavailableslots(
+    public ResponseEntity<List<appointmentslotresponse>> getavailableslots(
             @RequestParam Long doctorid,
             @RequestParam LocalDate date) {
 

@@ -10,12 +10,14 @@ import com.hospital.appointment_system.repository.patientrepository;
 import com.hospital.appointment_system.repository.doctorrepository;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
 @Service
+@Transactional
 public class appointmentservice {
 
     private final appointmentrepository appointmentrepository;
@@ -32,7 +34,6 @@ public class appointmentservice {
         this.doctorrepository = doctorrepository;
     }
 
-
     // ==========================================
     // BOOK APPOINTMENT
     // ==========================================
@@ -47,7 +48,6 @@ public class appointmentservice {
                 .orElseThrow(() ->
                         new RuntimeException("Patient not found"));
 
-        // Verify patient ID and email
         if (email == null ||
                 !p.getEmail().equalsIgnoreCase(email.trim())) {
 
@@ -89,6 +89,36 @@ public class appointmentservice {
         return appointmentrepository.save(newappointment);
     }
 
+    // ==========================================
+    // AUTOMATIC APPOINTMENT COMPLETION
+    // ==========================================
+
+    private void updatePastAppointments(
+            List<appointment> appointments) {
+
+        LocalDate today = LocalDate.now();
+        LocalTime now = LocalTime.now();
+
+        for (appointment a : appointments) {
+
+            if ("BOOKED".equalsIgnoreCase(a.getStatus())
+                    && a.getAppointmentDate() != null
+                    && a.getAppointmentTime() != null) {
+
+                boolean appointmentPassed =
+                        a.getAppointmentDate().isBefore(today)
+                                || (a.getAppointmentDate().equals(today)
+                                && !a.getAppointmentTime().isAfter(now));
+
+                if (appointmentPassed) {
+
+                    a.setStatus("COMPLETED");
+
+                    appointmentrepository.save(a);
+                }
+            }
+        }
+    }
 
     // ==========================================
     // GET ALL APPOINTMENTS
@@ -96,9 +126,13 @@ public class appointmentservice {
 
     public List<appointment> getallappointments() {
 
-        return appointmentrepository.findAll();
-    }
+        List<appointment> appointments =
+                appointmentrepository.findAll();
 
+        updatePastAppointments(appointments);
+
+        return appointments;
+    }
 
     // ==========================================
     // GET APPOINTMENT BY ID
@@ -110,7 +144,6 @@ public class appointmentservice {
                 .orElseThrow(() ->
                         new RuntimeException("Appointment not found"));
     }
-
 
     // ==========================================
     // CANCEL APPOINTMENT
@@ -124,7 +157,6 @@ public class appointmentservice {
 
         return appointmentrepository.save(a);
     }
-
 
     // ==========================================
     // RESCHEDULE APPOINTMENT
@@ -167,7 +199,6 @@ public class appointmentservice {
         return appointmentrepository.save(a);
     }
 
-
     // ==========================================
     // GET PATIENT APPOINTMENT HISTORY
     // ==========================================
@@ -179,9 +210,13 @@ public class appointmentservice {
                 .orElseThrow(() ->
                         new RuntimeException("Patient not found"));
 
-        return appointmentrepository.findByPatient(p);
-    }
+        List<appointment> appointments =
+                appointmentrepository.findByPatient(p);
 
+        updatePastAppointments(appointments);
+
+        return appointments;
+    }
 
     // ==========================================
     // GET DOCTOR APPOINTMENT HISTORY
@@ -194,9 +229,13 @@ public class appointmentservice {
                 .orElseThrow(() ->
                         new RuntimeException("Doctor not found"));
 
-        return appointmentrepository.findByDoctor(d);
-    }
+        List<appointment> appointments =
+                appointmentrepository.findByDoctor(d);
 
+        updatePastAppointments(appointments);
+
+        return appointments;
+    }
 
     // ==========================================
     // VALIDATE APPOINTMENT DATE AND TIME
@@ -235,7 +274,6 @@ public class appointmentservice {
                 LocalTime.of(15, 0),
                 LocalTime.of(16, 0),
                 LocalTime.of(17, 0)
-
         );
 
         if (!validSlots.contains(time)) {
@@ -244,5 +282,4 @@ public class appointmentservice {
                     "Invalid appointment time slot");
         }
     }
-
 }
